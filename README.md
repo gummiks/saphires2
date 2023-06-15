@@ -22,6 +22,8 @@ Try running with:
 This should generate a folder called output/2M21234344+4419277/ with the results. 
 
 
+
+
 ## Downloading APOGEE data
 APOGEE data can be downloaded from here: https://dr17.sdss.org/infrared/spectrum/search
 
