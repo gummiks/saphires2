@@ -17,6 +17,7 @@ python setup.py install
 You will also need to install:
 - crosscorr: https://github.com/gummiks/crosscorr
 - hpfspec: https://github.com/gummiks/hpfspec
+- pydl: (pip install pydl)
 
 
 ## Usage
