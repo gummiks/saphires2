@@ -15,7 +15,7 @@ class APSpec(object):
 
     def __init__(self,filename,targetname='',verbose=True,mask=True):
         """
-        Read in an APOGEE spectrum (ApVisit) file
+        Read in an APOGEE spectrum (ApVisit) file.
 
         NOTES:
             https://data.sdss.org/datamodel/files/APOGEE_REDUX/APRED_VERS/visit/TELESCOPE/FIELD/PLATE_ID/MJD5/apVisit.html
@@ -64,6 +64,14 @@ class APSpec(object):
         self.redshift()
 
     def plot_order(self,o,ax=None,shifted=False):
+        """
+        Plot a single order of the spectrum
+
+        INPUT:
+            o: order number
+            ax: matplotlib axis
+            shifted: if True, plot the spectrum in the barcentric frame
+        """
         if ax is None:
             fig, ax = plt.subplots()
         if shifted:
@@ -89,8 +97,11 @@ class APSpec(object):
         Redshift spectrum correcting for both berv and rv
 
         INPUT:
-            berv in km/s
-            rv in km/s
+            berv: barycentric RV in km/s
+            rv: absolute rv in km/s
+
+        OUTPUT:
+            None, sets self.w_shifted and self.rv accordingly
         """
         if berv is None:
             berv = self.berv

@@ -4,11 +4,19 @@ A modification of SAPHIRES (Stellar Analysis in Python for HIgh REsolution Spect
 [![DOI](https://zenodo.org/badge/183699708.svg)](https://zenodo.org/badge/latestdoi/183699708)
 to work for APOGEE / HPF spectra to calculate broadening functions.
 
+Currently the code takes in a series of .fits files and compares them to an as-observed slowly rotating template spectrum of a similar spectral type to calculate broadening functions.
+
 ## Installation
 
 ```
+git clone git@github.com:gummiks/saphires2.git
+cd saphires2
 python setup.py install
 ```
+
+You will also need to install:
+- crosscorr: https://github.com/gummiks/crosscorr
+- hpfspec: https://github.com/gummiks/hpfspec
 
 
 ## Usage
@@ -21,8 +29,7 @@ Try running with:
 ```
 This should generate a folder called output/2M21234344+4419277/ with the results. 
 
-
-
+Also take a look at the notebooks/ directory for some examples of working with APOGEE spectra.
 
 ## Downloading APOGEE data
 APOGEE data can be downloaded from here: https://dr17.sdss.org/infrared/spectrum/search
