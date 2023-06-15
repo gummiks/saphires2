@@ -14,7 +14,15 @@ python setup.py install
 ## Usage
 Try running the scripts in the scripts/ directory.
 
-## Notes
+Try running with:
+```
+ cd scripts/
+ ./run_example_apogee.sh
+```
+This should generate a folder called output/2M21234344+4419277/ with the results. 
+
+
+## Downloading APOGEE data
 APOGEE data can be downloaded from here: https://dr17.sdss.org/infrared/spectrum/search
 
 A few notes:
@@ -25,6 +33,25 @@ A few notes:
 - https://www.sdss4.org/dr17/irspec/spectro_data/
 - https://www.sdss4.org/dr17/irspec/apred/
 
+## LS files
+The LS files are files that are read in by the code to tell which files and regions to analyze. Example is:
+```
+/Users/gks/Dropbox/mypylib/notebooks/GIT/saphires2/data/example/apogee/2M21234344+4419277/apVisit-dr17-6085-56261-117.fits 2 15210-15780
+/Users/gks/Dropbox/mypylib/notebooks/GIT/saphires2/data/example/apogee/2M21234344+4419277/apVisit-dr17-6085-56261-117.fits 0 16500-16900
+
+/Users/gks/Dropbox/mypylib/notebooks/GIT/saphires2/data/example/apogee/2M21234344+4419277/apVisit-dr17-6085-56479-118.fits 2 15210-15780
+/Users/gks/Dropbox/mypylib/notebooks/GIT/saphires2/data/example/apogee/2M21234344+4419277/apVisit-dr17-6085-56479-118.fits 0 16500-16900
+```
+
+You could simply comment out different lines there and those won't be analyzed. They follow a format of: filename, order, wavelength range within that order in Angstroms.
+
+Note for APOGEE, currently the orders need to be in decreasing order (we should fix that).
+
 ## Further notes
 
 You can see the documentation for the original SAPHIRES code here: [documentation](https://saphires.readthedocs.io/en/latest/index.html).
+
+# Todo
+- Add example for HPF
+- Add further documentation strings
+- Add more robust RV peak finding algorithm

@@ -1,0 +1,2 @@
+#python ../saphires/run_bf.py --orders 2 0 --savefolder results_apogee_20_R30000 --inputfolder ../data/spectra/GJ_3729/ --templatefile ../data/GJ_1151/apVisit-dr17-10507-58136-070.fits --sb 'sb22' --guessvel False --R 30000 --velwidth 400 --fit_trim 30 --inst 'APOGEE' GJ_3729
+python ../run_saphires.py --orders 2 0 --savefolder results_script_20_R30000 --inputfolder ../data/example/apogee/2M21234344+4419277/ --templatefile ../data/templates/GJ_1151/apVisit-dr17-10507-58136-070.fits --sb 'sb22' --guessvel -20 50 --R 30000 2M21234344+4419277
