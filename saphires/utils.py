@@ -54,14 +54,13 @@ from barycorrpy import get_BC_vel
 
 import emcee
 import hpfspec
-import apogee
 import pandas as pd
-
 import corner
 # ---- 
 
 # ---- Project
 from saphires.extras import bspline_acr as bspl
+from saphires import apogee
 # ----
 
 CP = [(0.2980392156862745, 0.4470588235294118, 0.6901960784313725),
@@ -4173,3 +4172,61 @@ def get_cmap_colors(cmap='jet',p=None,N=10):
         normalize = matplotlib.colors.Normalize(vmin=min(p), vmax=max(p))
         colors = [cm(normalize(value)) for value in p]
         return colors
+
+def make_dir(dirname,verbose=True):
+    try:
+        os.makedirs(dirname)
+        if verbose==True: print("Created folder:",dirname)
+    except OSError:
+        if verbose==True: print(dirname,"already exists.")
+
+
+def ax_add_colorbar(ax,p=None,pmin=None,pmax=None,cmap='jet',tick_width=1,tick_length=3,direction='out',pad=0.02,minorticks=False,norm=None,*kw_args):
+    """
+    Add a colorbar to a plot (e.g., of lines)
+
+    INPUT:
+        ax - axis to put the colorbar
+        p  - parameter that will be used for the scaling (min and max)
+        cmap - 'jet', 'viridis'
+
+    OUTPUT:
+        cax - the colorbar object
+
+    NOTES:
+        also see here:
+            import matplotlib.pyplot as plt
+            sm = plt.cm.ScalarMappable(cmap=my_cmap, norm=plt.Normalize(vmin=0, vmax=1))
+            # fake up the array of the scalar mappable. Urgh...
+            sm._A = []
+            plt.colorbar(sm)
+
+    EXAMPLE:
+        cmap = 'jet'
+        colors = get_cmap_colors(N=len(bjds),cmap=cmap)
+        fig, ax = plt.subplots(dpi=200)
+        for i in range(len(bjds)):
+            ax.plot(vin[i],ccf_sub[i],color=colors[i],lw=1)
+        ax_apply_settings(ax,ticksize=14)
+        ax.set_xlabel('Velocity [km/s]',fontsize=20)
+        ax.set_ylabel('Relative Flux ',fontsize=20)
+        cx = ax_add_colorbar(ax,obs_phases,cmap=cmap,pad=0.02)
+        ax_apply_settings(cx)
+        cx.axes.set_ylabel('Phase',fontsize=20,labelpad=0)
+
+
+        cbar.set_clim(1.4,4.1)
+        cbar.set_ticks([1.5,2.0,2.5,3.0,3.5,4.0])
+    """
+    cax, _ = matplotlib.colorbar.make_axes(ax,pad=pad,*kw_args)
+    if norm is None:
+        if p is None:
+            norm = matplotlib.colors.Normalize(vmin=pmin, vmax=pmax)
+        else:
+            norm = matplotlib.colors.Normalize(vmin=np.nanmin(p), vmax=np.nanmax(p))
+    cm = plt.get_cmap(cmap)
+    cbar = matplotlib.colorbar.ColorbarBase(cax, cmap=cm, norm=norm)
+    if minorticks:
+        cax.minorticks_on()
+    cax.axes.tick_params(width=tick_width,length=tick_length,direction=direction)
+    return cax, cbar

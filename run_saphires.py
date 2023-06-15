@@ -3,7 +3,6 @@ import astropy.io.fits
 import astropy.io.fits as pyfits
 from saphires import utils
 import saphires.io
-import astropylib.gkastro
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -132,21 +131,21 @@ def run_bf_target(targetfolder,targetname,tempfile,dir_save,inst,orders=[2,1,0],
         sb: 'sb2' or 'sb1' (single or binary)
 
     EXAMPLE:
-        astropylib.saph_help.run_bf_target(targetfolder='../data/skinner_paper/2M06115599+3325505',
-                                        targetname='2M06115599+3325505',
-                                        tempfile='../data/GJ_1151/apVisit-dr17-10507-58136-070.fits',
-                                        orders = [2,1,0],
-                                        dir_save='results')
+        run_bf_target(targetfolder='../data/skinner_paper/2M06115599+3325505',
+                        targetname='2M06115599+3325505',
+                        tempfile='../data/GJ_1151/apVisit-dr17-10507-58136-070.fits',
+                        orders = [2,1,0],
+                        dir_save='results')
     """
     # -----------------------
     # Files
     # -----------------------
     dir_save_abs = os.path.join(OUTDIR,targetname,dir_save)
-    astropylib.gkastro.make_dir(dir_save_abs)
+    utils.make_dir(dir_save_abs)
     dir_save_bf = os.path.join(dir_save_abs,'0_bf')
-    astropylib.gkastro.make_dir(dir_save_bf)
+    utils.make_dir(dir_save_bf)
     dir_save_spectra = os.path.join(dir_save_abs,'0_spectra')
-    astropylib.gkastro.make_dir(dir_save_spectra)
+    utils.make_dir(dir_save_spectra)
     filename_plot_wilson1 = os.path.join(dir_save_abs,'{}_wilson_plot1.png'.format(targetname))
     filename_plot_wilson2 = os.path.join(dir_save_abs,'{}_wilson_plot2.png'.format(targetname))
     filename_rv = os.path.join(dir_save_abs,'{}_rv.png'.format(targetname))
