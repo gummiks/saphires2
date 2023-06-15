@@ -28,7 +28,7 @@ import pickle as pkl
 import numpy as np
 import astropy.io.fits as pyfits
 import hpfspec
-import astropylib.apogee_help
+import apogee
 # ---- 
 
 # ---- Project
@@ -1408,7 +1408,7 @@ def read_ms_hpf(spectra_list,temp=False,w_mult=1.0,combine_all=True,norm=True,
 			#print('Setting t_dw as np.median(diff). Is this correct ndw?')
 
 		if header_wave == 'APOGEE':
-			AP = astropylib.apogee_help.APSpec(filename=t_f_names[i],mask=True)
+			AP = apogee.APSpec(filename=t_f_names[i],mask=True)
 			print('Order=',order[i])
 			t_w = AP.w_shifted[order[i]]
 			t_flux = AP.f[order[i]]

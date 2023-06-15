@@ -56,8 +56,7 @@ from barycorrpy import get_BC_vel
 import emcee
 
 import hpfspec
-import astropylib.apogee_help
-import astropylib.gkastro
+import apogee
 import pandas as pd
 
 import corner
@@ -66,7 +65,18 @@ import corner
 # ---- Project
 from saphires.extras import bspline_acr as bspl
 # ----
-CP = astropylib.gkastro.CP
+
+CP = [(0.2980392156862745, 0.4470588235294118, 0.6901960784313725),
+ (0.8666666666666667, 0.5176470588235295, 0.3215686274509804),
+ (0.3333333333333333, 0.6588235294117647, 0.40784313725490196),
+ (0.7686274509803922, 0.3058823529411765, 0.3215686274509804),
+ (0.5058823529411764, 0.4470588235294118, 0.7019607843137254),
+ (0.5764705882352941, 0.47058823529411764, 0.3764705882352941),
+ (0.8549019607843137, 0.5450980392156862, 0.7647058823529411),
+ (0.5490196078431373, 0.5490196078431373, 0.5490196078431373),
+ (0.8, 0.7254901960784313, 0.4549019607843137),
+ (0.39215686274509803, 0.7098039215686275, 0.803921568627451)]
+
 
 py_version = sys.version_info.major
 if py_version == 3:
@@ -4037,7 +4047,7 @@ def df_from_tarspec(tar,tarspec,inst):
     if inst =='HPF':
         df['bjd'] = [hpfspec.HPFSpectrum(i,verbose=False).bjd for i in df.files.values]
     elif inst=='APOGEE':
-        df['bjd'] = [astropylib.apogee_help.APSpec(i,verbose=False).bjd for i in df.files.values]
+        df['bjd'] = [apogee.APSpec(i,verbose=False).bjd for i in df.files.values]
     else:
         print('instrument not recognized')
         sys.exit()
@@ -4117,13 +4127,13 @@ def wilson_mass_ratio(rv1,rv2,plot=True,ax=None,savename=None,bjd=None,cmap='coo
             ax.plot(x,y,marker='o',lw=0)
             bx.plot(x,res,marker='o',lw=0)
         else:
-            colors = astropylib.gkastro.get_cmap_colors(cmap=cmap,p=bjd)
+            colors = get_cmap_colors(cmap=cmap,p=bjd)
             for i in range(len(rv1)):
                 ax.plot(x[i],y[i],marker='o',lw=0,color=colors[i],mec='black',mew=0.5)
                 bx.plot(x[i],res[i],marker='o',lw=0,color=colors[i],mec='black',mew=0.5)
             fig.subplots_adjust(hspace=0.02)
-            cx, cbar = astropylib.gkastro.ax_add_colorbar(ax,cmap=cmap,p=bjd)
-            dx, dbar = astropylib.gkastro.ax_add_colorbar(bx,cmap=cmap,p=bjd)
+            cx, cbar = ax_add_colorbar(ax,cmap=cmap,p=bjd)
+            dx, dbar = ax_add_colorbar(bx,cmap=cmap,p=bjd)
             dx.axis('off')
             dx.set_visible(False)
             #fig.subplots_adjust(hspace=0.05)
@@ -4136,10 +4146,32 @@ def wilson_mass_ratio(rv1,rv2,plot=True,ax=None,savename=None,bjd=None,cmap='coo
         bx.set_ylabel('Res [km/s]',fontsize=16)
         ax.set_title('Wilson plot\n$q$={:0.3f}, $\gamma$={:0.3f}km/s'.format(q,gamma),fontsize=16)
         #fig.subplots_adjust(hspace=0.05)
-        astropylib.gkastro.ax_apply_settings(ax)
-        astropylib.gkastro.ax_apply_settings(bx)
+        ax_apply_settings(ax)
+        ax_apply_settings(bx)
     if savename is not None:
         fig.savefig(savename,dpi=200)
         print('Saved to {}'.format(savename))
 
     return q, gamma
+
+def ax_apply_settings(ax,ticksize=None):
+    """
+    Apply axis settings that I keep applying
+    """
+    ax.minorticks_on()
+    if ticksize is None:
+        ticksize=12
+    ax.tick_params(pad=3,labelsize=ticksize)
+    ax.grid(lw=0.5,alpha=0.5)
+
+def get_cmap_colors(cmap='jet',p=None,N=10):
+    """
+
+    """
+    cm = plt.get_cmap(cmap)
+    if p is None:
+        return [cm(i) for i in np.linspace(0,1,N)]
+    else:
+        normalize = matplotlib.colors.Normalize(vmin=min(p), vmax=max(p))
+        colors = [cm(normalize(value)) for value in p]
+        return colors

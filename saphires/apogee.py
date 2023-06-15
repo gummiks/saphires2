@@ -19,7 +19,6 @@ class APSpec(object):
 
         NOTES:
             https://data.sdss.org/datamodel/files/APOGEE_REDUX/APRED_VERS/visit/TELESCOPE/FIELD/PLATE_ID/MJD5/apVisit.html
-            astropylib.spec_help.calculate_ccf_from_template??
 
         EXAMPLE:
             AP = APSpec(files[0])#,targetname='GJ_4113')
