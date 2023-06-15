@@ -43,7 +43,6 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 
 import pickle as pkl
-
 import astropy.io.fits as pyfits
 from astropy.coordinates import SkyCoord, EarthLocation
 import astropy.units as u
@@ -54,7 +53,6 @@ from barycorrpy import utc_tdb
 from barycorrpy import get_BC_vel
 
 import emcee
-
 import hpfspec
 import apogee
 import pandas as pd

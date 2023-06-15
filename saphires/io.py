@@ -28,11 +28,11 @@ import pickle as pkl
 import numpy as np
 import astropy.io.fits as pyfits
 import hpfspec
-import apogee
 # ---- 
 
 # ---- Project
 from saphires import utils
+from saphires import apogee
 from saphires.extras import bspline_acr as bspl
 # ----
 

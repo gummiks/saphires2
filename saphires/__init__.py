@@ -3,7 +3,7 @@ from saphires import utils
 from saphires.extras import bspline_acr
 from saphires import xc
 from saphires import bf
-from apogee import *
+from saphires import apogee
 
 
 #import io
