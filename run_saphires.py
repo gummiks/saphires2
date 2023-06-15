@@ -112,7 +112,7 @@ def prepare_apogee_lsfiles(targetfolder,tempfile,orders,savename_targ,savename_t
     saph.utils.save_filenames_to_lsfile([tempfile],orders,w_range_temp,ls_file=savename_temp)
     print('Saved to {}'.format(savename_temp))
 
-def run_bf_target(targetfolder,targetname,tempfile,dir_save,inst,orders=[2,1,0],R=55000,p_rv=[5,-50],plot_wilson=True,vel_width=500,fit_trim=20,sb='sb2'):
+def run_bf_target(targetfolder,targetname,tempfile,dir_save,inst,orders=[2,1,0],R=55000,p_rv=[5,-50],plot_wilson=True,vel_width=500,fit_trim=20,sb='sb22',overwrite=True):
     """
     Run bf on target for a given ls_target file and ls_temp file
 
@@ -159,13 +159,15 @@ def run_bf_target(targetfolder,targetname,tempfile,dir_save,inst,orders=[2,1,0],
                             tempfile,
                             orders,
                             savename_targ=filename_targ_ls,
-                            savename_temp=filename_temp_ls)
+                            savename_temp=filename_temp_ls,
+                            overwrite=overwrite)
     elif inst=='APOGEE':
         prepare_apogee_lsfiles(targetfolder,
                                tempfile,
                                orders,
                                savename_targ=filename_targ_ls,
-                               savename_temp=filename_temp_ls)
+                               savename_temp=filename_temp_ls,
+                               overwrite=overwrite)
     else:
         print('Inst {} not implemented'.format(inst))
         sys.exit()
@@ -199,15 +201,20 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description='Run BFs on a given target')
     parser.add_argument("Object",type=str,help="Name of object, needs to be SIMBAD/TIC Queryable")
     parser.add_argument("--inputfolder",type=str,default="",help="Specify input foldername which has .fits files to analyze")
-    parser.add_argument("--sb",type=str,default="sb2",help="Type of extraction 'sb1', 'sb2', 'sb22'")
+    parser.add_argument("--sb",type=str,default="sb22",help="Type of extraction 'sb1', 'sb2', 'sb22'") 
+    # sb1 is one Gaussian line mode
+    # sb2 is two Gaussian line mode
+    # sb22 is two Gaussian line mode, but tries using a peak-finding algorithm to find the peaks
+    # Currently have only tested the sb2 and sb22 modes
     parser.add_argument("--templatefile",type=str,default="",help="Specify input template filename")
     parser.add_argument("--savefolder",type=str,default="results",help="Specify foldername to save (e.g. results_123)")
     parser.add_argument("--orders",type=int,default=[2,1,0],help="Orders to use for RV extraction, e.g., --orders 2 1 0 for APOGEE",nargs='+')
     parser.add_argument("--R",type=float,default=55000,help="Resolution")
-    parser.add_argument("--guessvel",default=[5,-50],help="Initial guess for Gaussian fit",nargs='+')
+    parser.add_argument("--guessvel",default=[5,-50],help="Initial guess for Gaussian fit (note, this is not used if in SB22 mode, which tries finding the peaks with a peak-finding algorithm)",nargs='+')
     parser.add_argument("--velwidth",type=int,default=500,help="Velocity range to calculate broadening functions")
     parser.add_argument("--fit_trim",type=int,default=20,help="Number of indices on left/right to trim for Gaussian fits (edges noisy)")
     parser.add_argument("--inst",type=str,default='APOGEE',help="Instrument, 'HPF', 'APOGEE'")
+    parser.add_argument("--overwritels",action='store_true',default=True,help="Overwrite ls target file (if exists already from a previous run)")
     
     args = parser.parse_args()
     if len(args.guessvel) == 1:
@@ -215,7 +222,7 @@ if __name__=="__main__":
     print(args.guessvel)
     #sys.exit()
 
-
+    # Main method
     run_bf_target(targetfolder=args.inputfolder,
                   targetname=args.Object,
                   tempfile=args.templatefile,

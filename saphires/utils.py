@@ -3910,7 +3910,8 @@ def plot_bfs(tar,tar_spec,f_trim=20,title='',savedir=None):
 	
 	#ax.plot(vel,bf,color='red')
 	for i in range(len(tar)):
-		fig, ax = plt.subplots(dpi=200,figsize=(4,3))
+		#fig, ax = plt.subplots(dpi=200,figsize=(4,3))
+		fig, ax = plt.subplots(dpi=150)
 		bf = tar_spec[tar[i]]['bf']
 		vel = tar_spec[tar[i]]['vel']
 		bf_smooth = tar_spec[tar[i]]['bf_smooth']
@@ -3931,18 +3932,18 @@ def plot_bfs(tar,tar_spec,f_trim=20,title='',savedir=None):
 			print('Primary is first')
 			l1 = 'Amp1: '+np.str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2.0*np.pi),3)) + ', RV1={:0.2f}km/s'.format(gs_fit[1]) #+ ', RV1={:0.2f}km/s'.format(gs_fit[1])
 			l2 = 'Amp2: '+np.str(np.round(gs_fit[3]*gs_fit[5]*np.sqrt(2.0*np.pi),3)) + ', RV2={:0.2f}km/s'.format(gs_fit[4]) #+ ', RV2={:0.2f}km/s'.format(gs_fit[4])
-			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[0],gs_fit[1], gs_fit[2],gs_fit[6]), lw=2,ls='--',color=CP[0], label=l1)
-			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[3],gs_fit[4], gs_fit[5],gs_fit[6]), lw=2,ls='--',color='crimson', label=l2)
+			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[0],gs_fit[1], gs_fit[2],gs_fit[6]), lw=1,ls='--',color=CP[0], label=l1)
+			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[3],gs_fit[4], gs_fit[5],gs_fit[6]), lw=1,ls='--',color='crimson', label=l2)
 		else:
 			# Primary is second
 			print('Primary is second')
 			l1 = 'Amp1: '+np.str(np.round(gs_fit[3]*gs_fit[5]*np.sqrt(2.0*np.pi),3)) + ', RV1={:0.2f}km/s'.format(gs_fit[4]) #+ ', RV2={:0.2f}km/s'.format(gs_fit[4])
 			l2 = 'Amp2: '+np.str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2.0*np.pi),3)) + ', RV2={:0.2f}km/s'.format(gs_fit[1]) #+ ', RV1={:0.2f}km/s'.format(gs_fit[1])
-			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[3],gs_fit[4], gs_fit[5],gs_fit[6]), lw=2,ls='--',color=CP[0], label=l1)
-			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[0],gs_fit[1], gs_fit[2],gs_fit[6]), lw=2,ls='--',color='crimson', label=l2)
-		#ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[0],gs_fit[1], gs_fit[2],gs_fit[6])+gaussian_off(vel[f_trim:-f_trim], gs_fit[3],gs_fit[4], gs_fit[5],gs_fit[6])-gs_fit[6], lw=2,ls='-',color='orange',zorder=-10,alpha=0.9)
-		#ax.legend(fontsize=6)
-		ax.tick_params(axis='both', which='major', labelsize=12)
+			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[3],gs_fit[4], gs_fit[5],gs_fit[6]), lw=1,ls='--',color=CP[0], label=l1)
+			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[0],gs_fit[1], gs_fit[2],gs_fit[6]), lw=1,ls='--',color='crimson', label=l2)
+		ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[0],gs_fit[1], gs_fit[2],gs_fit[6])+gaussian_off(vel[f_trim:-f_trim], gs_fit[3],gs_fit[4], gs_fit[5],gs_fit[6])-gs_fit[6], lw=2,ls='-',color='orange',zorder=-10,alpha=0.9)
+		ax.legend(fontsize=7)
+		ax.tick_params(axis='both', which='major', labelsize=8)
 		#ax.set_xlim(-50,50)
 		ax.minorticks_on()
 		if savedir is not None:
@@ -3995,8 +3996,8 @@ def plot_rvs(df,df_bin,ax=None,savename=None):
     """
     if ax is None:
         fig,ax = plt.subplots()
-    ax.plot(df.bjd,df.bf_rv1,label='RV1, unbin',marker='o',color='blue',alpha=0.2)
-    ax.plot(df.bjd,df.bf_rv2,label='RV2, unbin',marker='o',color='red',alpha=0.2)
+    ax.plot(df.bjd,df.bf_rv1,label='RV1, unbin',marker='o',color=CP[0],alpha=0.2)
+    ax.plot(df.bjd,df.bf_rv2,label='RV2, unbin',marker='o',color='crimson',alpha=0.2)
     ax.errorbar(df_bin.bjd,df_bin.rv1,yerr=df_bin.rv1_err,elinewidth=1,fmt='o',color='b',capsize=4,label='RV1-bin, MedErr={:0.3f}km/s'.format(df_bin.rv1_err.median()))
     ax.errorbar(df_bin.bjd,df_bin.rv2,yerr=df_bin.rv2_err,elinewidth=1,fmt='o',color='r',capsize=4,label='RV2-bin, MedErr={:0.3f}km/s'.format(df_bin.rv2_err.median()))
     ax.set_xlabel('BJD')

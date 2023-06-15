@@ -28,7 +28,7 @@ Try running with:
  cd scripts/
  ./run_example_apogee.sh
 ```
-This should generate a folder called output/2M21234344+4419277/ with the results. 
+This should generate a folder called output/targetname/ with the results.
 
 Also take a look at the notebooks/ directory for some examples of working with APOGEE spectra.
 
@@ -42,6 +42,9 @@ A few notes:
 - Further info here: 
 - https://www.sdss4.org/dr17/irspec/spectro_data/
 - https://www.sdss4.org/dr17/irspec/apred/
+
+Example spectra and template APOGEE spectra are in the data/ directory.
+The target examples are M dwarfs that were studied in Skinner et al. 2018 (https://ui.adsabs.harvard.edu/abs/2018AJ....156...45S/abstract).
 
 ## LS files
 The LS files are files that are read in by the code to tell which files and regions to analyze. Example is:
@@ -66,3 +69,6 @@ You can see the documentation for the original SAPHIRES code here: [documentatio
 - Add further documentation strings
 - Add more robust RV peak finding algorithm
 - Improve RV error estimate (currently just STD of the three orders in APOGEE, which is not the best)
+- Implement functionality to fix the amplitude of the broadening function to help with cases when there is only a single peak
+- Perform further characterization of performance on different orders
+- Improve peak finding / fitting algorithm (can sometimes not find the peaks and fit properly)

@@ -650,14 +650,13 @@ def analysis(t_f_names,t_spectra,sb='sb1',fit_trim=20,text_out=False,text_name=F
 					_y = bf_smooth[fit_trim:-fit_trim]
 					import matplotlib.pyplot as plt
 					plt.plot(_x,_y)
-					#thres = np.percentile(_y,93)
 					thres = np.percentile(_y,93)
 					#thres = np.percentile(_y,80)
 					peak_ind, peak_res = scipy.signal.find_peaks(_y,height=thres)
 					df = pd.DataFrame(zip(peak_ind,peak_res['peak_heights']),columns=['ind','heights'])
 					df['vel'] = [_x[_] for _ in df.ind.values]
-					df = df[df.vel <  40.]
-					df = df[df.vel > -40.]
+					#df = df[df.vel <  40.]
+					#df = df[df.vel > -40.]
 					df = df.sort_values('heights',ascending=False)
 					print(df)
 					#ind_sort = np.argsort(peak_res['peak_heights'])[::-1]
