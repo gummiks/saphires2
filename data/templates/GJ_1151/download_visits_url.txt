@@ -1,0 +1,2 @@
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/150+65_MGA/10507/58136/apVisit-dr17-10507-58136-070.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/150+65_MGA/10507/58137/apVisit-dr17-10507-58137-070.fits

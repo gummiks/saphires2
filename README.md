@@ -57,3 +57,4 @@ You can see the documentation for the original SAPHIRES code here: [documentatio
 - Add example for HPF
 - Add further documentation strings
 - Add more robust RV peak finding algorithm
+- Improve RV error estimate (currently just STD of the three orders in APOGEE, which is not the best)
