@@ -172,7 +172,7 @@ def run_bf_target(targetfolder,targetname,tempfile,dir_save,inst,orders=[2,1,0],
         print('Inst {} not implemented'.format(inst))
         sys.exit()
 
-    tar,tar_spec = saphires.io.read_ms_hpf(filename_targ_ls,header_wave=inst,combine_all=False)
+    tar,tar_spec = saphires.io.read_ms_hpf(filename_targ_ls,header_wave=inst,combine_all=False,targetname=targetname)
     temp = saphires.io.read_ms_hpf(filename_temp_ls,header_wave=inst,temp=True)
     tar_spec = saph.utils.prepare(tar,tar_spec,temp)#,trim_style='lin',cr_trim=-np.inf)
     tar_spec = saph.bf.compute(tar,tar_spec,vel_width=vel_width)
@@ -180,7 +180,7 @@ def run_bf_target(targetfolder,targetname,tempfile,dir_save,inst,orders=[2,1,0],
     saph.utils.plot_target_template(tar,tar_spec,temp,savedir=dir_save_spectra)
     saph.utils.plot_bfs(tar,tar_spec,title='Object={}'.format(targetname),savedir=dir_save_bf)
     fig, ax = plt.subplots()
-    df_unbin, df_bin = saph.utils.df_from_tarspec(tar,tar_spec,inst=inst)
+    df_unbin, df_bin = saph.utils.df_from_tarspec(tar,tar_spec,inst=inst,targetname=targetname)
     saph.utils.plot_rvs(df_unbin,df_bin,savename=filename_rv)
     ax.set_title('Inst={}, Target={}'.format(inst,targetname))
 
@@ -214,7 +214,7 @@ if __name__=="__main__":
     parser.add_argument("--velwidth",type=int,default=500,help="Velocity range to calculate broadening functions")
     parser.add_argument("--fit_trim",type=int,default=20,help="Number of indices on left/right to trim for Gaussian fits (edges noisy)")
     parser.add_argument("--inst",type=str,default='APOGEE',help="Instrument, 'HPF', 'APOGEE'")
-    parser.add_argument("--overwritels",action='store_true',default=True,help="Overwrite ls target file (if exists already from a previous run)")
+    parser.add_argument("--overwritels",action='store_true',default=False,help="Overwrite ls target file (if exists already from a previous run)")
     
     args = parser.parse_args()
     if len(args.guessvel) == 1:
@@ -234,5 +234,6 @@ if __name__=="__main__":
                   plot_wilson=True,
                   vel_width=args.velwidth,
                   fit_trim = args.fit_trim,
-                  sb=args.sb)
+                  sb=args.sb,
+                  overwrite=args.overwritels)
 

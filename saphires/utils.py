@@ -203,16 +203,16 @@ def apply_shift(t_f_names,t_spectra,rv_shift,shift_style='basic'):
 			w_rc1 = w_range.split('-')
 			for j in range(len(w_rc1)):
 				for k in range(len(w_rc1[j].split(','))):
-					w_split = np.append(w_split,np.float(w_rc1[j].split(',')[k]))
+					w_split = np.append(w_split,float(w_rc1[j].split(',')[k]))
 
 			w_split_shift = w_split/(1-(-rv_shift/(c)))
 
 			w_range_shift = ''
 			for j in range(w_split_shift.size):
 				if (j/2.0 % 1) == 0: #even
-					w_range_shift = w_range_shift + np.str(np.round(w_split_shift[j],2))+'-'
+					w_range_shift = w_range_shift + str(np.round(w_split_shift[j],2))+'-'
 				if (j/2.0 % 1) != 0: #odd
-					w_range_shift = w_range_shift + np.str(np.round(w_split_shift[j],2))+','
+					w_range_shift = w_range_shift + str(np.round(w_split_shift[j],2))+','
 
 			if w_range_shift[-1] == ',':
 				w_range_shift = w_range_shift[:-1]
@@ -334,17 +334,17 @@ def bf_singleplot(t_f_names,t_spectra,for_plotting,f_trim=20):
 		                                         gs_fit[0],gs_fit[1],
 		                                         gs_fit[2],gs_fit[9]),
 					lw=2,ls='--',color='b',
-					label='Amp1: '+np.str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2.0*np.pi),3)))
+					label='Amp1: '+str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2.0*np.pi),3)))
 			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim],
 		                                         gs_fit[3],gs_fit[4],
 		                                         gs_fit[5],gs_fit[9]),
 					lw=2,ls='--',color='r',
-					label='Amp2: '+np.str(np.round(gs_fit[3]*gs_fit[5]*np.sqrt(2.0*np.pi),3)))
+					label='Amp2: '+str(np.round(gs_fit[3]*gs_fit[5]*np.sqrt(2.0*np.pi),3)))
 			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim],
 		                                         gs_fit[6],gs_fit[7],
 		                                         gs_fit[8],gs_fit[9]),
 					lw=2,ls='--',color='g',
-					label='Amp3: '+np.str(np.round(gs_fit[6]*gs_fit[8]*np.sqrt(2.0*np.pi),3)))
+					label='Amp3: '+str(np.round(gs_fit[6]*gs_fit[8]*np.sqrt(2.0*np.pi),3)))
 			ax.legend()
 			
 		if gs_fit.size == 7:
@@ -353,26 +353,26 @@ def bf_singleplot(t_f_names,t_spectra,for_plotting,f_trim=20):
 		    #	                                     gs_fit[0],gs_fit[1],
 		    #	                                     gs_fit[2],gs_fit[6]),
 			#			lw=2,ls='--',color='b',
-			#			label='Amp1: '+np.str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2.0*np.pi),3)))
+			#			label='Amp1: '+str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2.0*np.pi),3)))
 			#
 			#	ax.plot(vel[f_trim:-f_trim],rot_pro(vel[f_trim:-f_trim],
 		    #	                                     gs_fit[3],gs_fit[4],
 		    #	                                     gs_fit[5],gs_fit[6]),
 			#			lw=2,ls='--',color='r',
-			#			label='Amp2: '+np.str(np.round(gs_fit[3],3)))
+			#			label='Amp2: '+str(np.round(gs_fit[3],3)))
 
 			if func == d_gaussian_off:
 				ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim],
 		    	                                     gs_fit[0],gs_fit[1],
 		    	                                     gs_fit[2],gs_fit[6]),
 						lw=2,ls='--',color='b',
-						label='Amp1: '+np.str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2.0*np.pi),3)))
+						label='Amp1: '+str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2.0*np.pi),3)))
 				
 				ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim],
 		    	                                     gs_fit[3],gs_fit[4],
 		    	                                     gs_fit[5],gs_fit[6]),
 						lw=2,ls='--',color='r',
-						label='Amp2: '+np.str(np.round(gs_fit[3]*gs_fit[5]*np.sqrt(2.0*np.pi),3)))
+						label='Amp2: '+str(np.round(gs_fit[3]*gs_fit[5]*np.sqrt(2.0*np.pi),3)))
 			ax.legend()
 
 		ax.plot(vel[f_trim:-f_trim],func(vel[f_trim:-f_trim],*gs_fit),
@@ -516,50 +516,50 @@ def bf_text_output(ofname,target,template,gs_fit,rchis,rv_weight,fit_int):
 
 	if gs_fit.size==10:
 		peak_ind=np.argsort([gs_fit[0],gs_fit[3],gs_fit[6]])[::-1]*3+1
-		f.write(np.str(np.round(gs_fit[peak_ind[0]-1],4))+'\t')
-		f.write(np.str(np.round(gs_fit[peak_ind[0]],4))+'\t')
-		f.write(np.str(np.round(gs_fit[peak_ind[0]+1],4))+'\t')
-		f.write(np.str(np.round(gs_fit[peak_ind[0]-1]*
+		f.write(str(np.round(gs_fit[peak_ind[0]-1],4))+'\t')
+		f.write(str(np.round(gs_fit[peak_ind[0]],4))+'\t')
+		f.write(str(np.round(gs_fit[peak_ind[0]+1],4))+'\t')
+		f.write(str(np.round(gs_fit[peak_ind[0]-1]*
 		                        gs_fit[peak_ind[0]+1]*np.sqrt(2*np.pi),2))+'\t')
-		f.write(np.str(np.round(gs_fit[peak_ind[1]-1],4))+'\t')
-		f.write(np.str(np.round(gs_fit[peak_ind[1]],4))+'\t')
-		f.write(np.str(np.round(gs_fit[peak_ind[1]+1],4))+'\t')
-		f.write(np.str(np.round(gs_fit[peak_ind[1]-1]*
+		f.write(str(np.round(gs_fit[peak_ind[1]-1],4))+'\t')
+		f.write(str(np.round(gs_fit[peak_ind[1]],4))+'\t')
+		f.write(str(np.round(gs_fit[peak_ind[1]+1],4))+'\t')
+		f.write(str(np.round(gs_fit[peak_ind[1]-1]*
 		                        gs_fit[peak_ind[1]+1]*np.sqrt(2*np.pi),2))+'\t')
-		f.write(np.str(np.round(gs_fit[peak_ind[2]-1],4))+'\t')
-		f.write(np.str(np.round(gs_fit[peak_ind[2]],4))+'\t')
-		f.write(np.str(np.round(gs_fit[peak_ind[2]+1],4))+'\t')
-		f.write(np.str(np.round(gs_fit[peak_ind[2]-1]*
+		f.write(str(np.round(gs_fit[peak_ind[2]-1],4))+'\t')
+		f.write(str(np.round(gs_fit[peak_ind[2]],4))+'\t')
+		f.write(str(np.round(gs_fit[peak_ind[2]+1],4))+'\t')
+		f.write(str(np.round(gs_fit[peak_ind[2]-1]*
 		                        gs_fit[peak_ind[2]+1]*np.sqrt(2*np.pi),2))+'\t')
 
 	if gs_fit.size==7:
 		if fit_int[0]>fit_int[1]:
-			f.write(np.str(np.round(gs_fit[0],4))+'\t')
-			f.write(np.str(np.round(gs_fit[1],4))+'\t')
-			f.write(np.str(np.round(gs_fit[2],4))+'\t')
-			f.write(np.str(np.round(fit_int[0],2))+'\t')
-			f.write(np.str(np.round(gs_fit[3],4))+'\t')
-			f.write(np.str(np.round(gs_fit[4],4))+'\t')
-			f.write(np.str(np.round(gs_fit[5],4))+'\t')
-			f.write(np.str(np.round(fit_int[1],2))+'\t')
+			f.write(str(np.round(gs_fit[0],4))+'\t')
+			f.write(str(np.round(gs_fit[1],4))+'\t')
+			f.write(str(np.round(gs_fit[2],4))+'\t')
+			f.write(str(np.round(fit_int[0],2))+'\t')
+			f.write(str(np.round(gs_fit[3],4))+'\t')
+			f.write(str(np.round(gs_fit[4],4))+'\t')
+			f.write(str(np.round(gs_fit[5],4))+'\t')
+			f.write(str(np.round(fit_int[1],2))+'\t')
 		else:
-			f.write(np.str(np.round(gs_fit[3],4))+'\t')
-			f.write(np.str(np.round(gs_fit[4],4))+'\t')
-			f.write(np.str(np.round(gs_fit[5],4))+'\t')
-			f.write(np.str(np.round(fit_int[1],2))+'\t')
-			f.write(np.str(np.round(gs_fit[0],4))+'\t')
-			f.write(np.str(np.round(gs_fit[1],4))+'\t')
-			f.write(np.str(np.round(gs_fit[2],4))+'\t')
-			f.write(np.str(np.round(fit_int[0],2))+'\t')
+			f.write(str(np.round(gs_fit[3],4))+'\t')
+			f.write(str(np.round(gs_fit[4],4))+'\t')
+			f.write(str(np.round(gs_fit[5],4))+'\t')
+			f.write(str(np.round(fit_int[1],2))+'\t')
+			f.write(str(np.round(gs_fit[0],4))+'\t')
+			f.write(str(np.round(gs_fit[1],4))+'\t')
+			f.write(str(np.round(gs_fit[2],4))+'\t')
+			f.write(str(np.round(fit_int[0],2))+'\t')
 
 	if gs_fit.size==4:
-		f.write(np.str(np.round(gs_fit[0],4))+'\t')
-		f.write(np.str(np.round(gs_fit[1],4))+'\t')
-		f.write(np.str(np.round(gs_fit[2],4))+'\t')
-		f.write(np.str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2*np.pi),2))+'\t')
+		f.write(str(np.round(gs_fit[0],4))+'\t')
+		f.write(str(np.round(gs_fit[1],4))+'\t')
+		f.write(str(np.round(gs_fit[2],4))+'\t')
+		f.write(str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2*np.pi),2))+'\t')
 	
-	f.write(np.str(np.round(rchis,3))+'\t')
-	f.write(np.str(np.round(rv_weight,3))+'\t')
+	f.write(str(np.round(rchis,3))+'\t')
+	f.write(str(np.round(rv_weight,3))+'\t')
 
 	f.write(target+'\t')
 	f.write(template+'\n')
@@ -905,9 +905,9 @@ def dd2sex(ra,dec,results=False):
 
     if results == True:
         for i in range(rah.size):
-            print(np.str(raho[i])+':'+np.str(ramo[i])+':'+ \
+            print(str(raho[i])+':'+np.str(ramo[i])+':'+ \
                 (str.format('{0:2.6f}',raso[i])).zfill(7)+', '+ \
-                np.str(decdo[i])+':'+np.str(decmo[i])+':'+ \
+                str(decdo[i])+':'+np.str(decmo[i])+':'+ \
                 (str.format('{0:2.6f}',decso[i])).zfill(7))
 
     return raho,ramo,raso,dec_sign,decdo,decmo,decso
@@ -1286,7 +1286,7 @@ def order_stitch(t_f_names,spectra,n_comb,print_orders=True):
 	'''
 	n_orders = t_f_names[t_f_names!='Combined'].size
 
-	n_orders_out = int(n_orders/np.float(n_comb))
+	n_orders_out = int(n_orders/float(n_comb))
 
 	spectra_out = {}
 	t_f_names_out = np.zeros(n_orders_out,dtype=nplts+'1000')
@@ -1330,7 +1330,7 @@ def order_stitch(t_f_names,spectra,n_comb,print_orders=True):
 
 		t_dw = np.median(w_all - np.roll(w_all,1))
 
-		t_f_names_out[i] = ('R'+np.str(i)+'['+np.str(i)+']['+np.str(w_min)+'-'+np.str(w_max)+']')
+		t_f_names_out[i] = ('R'+str(i)+'['+np.str(i)+']['+np.str(w_min)+'-'+np.str(w_max)+']')
 
 		if print_orders == True:
 			print(t_f_names_out[i],w_range_all)
@@ -1630,11 +1630,11 @@ def cr_trim_spec(f,w,val):
 			val_i = -1.5
 			step = 0.05
 			thresh = 0.005
-			frac = np.sum((f < val_i))/np.float(f.size)
+			frac = np.sum((f < val_i))/float(f.size)
 
 			while frac < thresh:
 				val_i = val_i + step
-				frac = np.sum((f < val_i))/np.float(f.size)
+				frac = np.sum((f < val_i))/float(f.size)
 			
 			f_f = interpolate.interp1d(w[f > val_i],f[f > val_i])
 			w = w[(w >= np.min(w[f > val_i]))&(w <= np.max(w[f > val_i]))]
@@ -2435,7 +2435,7 @@ def region_select_pkl(target,template=None,tar_stretch=True, temp_stretch=True,r
 		#if ((w.size > 0) & (t_w.size > 0)):
 		fig,ax=plt.subplots(2,sharex=True,figsize=(14.25,7.5))
 	
-		ax[0].set_title('Target - '+np.str(i_ind))
+		ax[0].set_title('Target - '+str(i_ind))
 		ax[0].plot(w,flux)
 		if len(l_range) > 0:
 			for j in range(len(l_range)):
@@ -2458,8 +2458,8 @@ def region_select_pkl(target,template=None,tar_stretch=True, temp_stretch=True,r
 				reg_ind = np.where(reg_order == i_ind)[0][0]
 				n_regions=len(str(w_string[reg_ind]).split('-'))-1
 				for j in range(n_regions):
-					w_reg_start = np.float(w_string[reg_ind].split(',')[j].split('-')[0])
-					w_reg_end = np.float(w_string[reg_ind].split(',')[j].split('-')[1])
+					w_reg_start = float(w_string[reg_ind].split(',')[j].split('-')[0])
+					w_reg_end = float(w_string[reg_ind].split(',')[j].split('-')[1])
 					ax[0].axvline(w_reg_start,ls='-',color='grey')
 					ax[0].axvline(w_reg_end,ls='--',color='grey')
 					ax[1].axvline(w_reg_start,ls='-',color='grey')
@@ -2471,7 +2471,7 @@ def region_select_pkl(target,template=None,tar_stretch=True, temp_stretch=True,r
 		        	   np.median(flux)+np.median(flux)*0.5])
 		#ax[0].grid(b=True,which='both',axis='both')
 	
-		ax[1].set_title('Template - '+np.str(i_ind))
+		ax[1].set_title('Template - '+str(i_ind))
 		ax[1].plot(t_w,t_flux)
 		if len(l_range) > 0:
 			for j in range(len(l_range)):
@@ -2644,7 +2644,7 @@ def region_select_vars(w,f,tar_stretch=True,reverse=False,tell_file=None,jump_to
 
 		fig,ax=plt.subplots(2,sharex=True,figsize=(14.25,7.5))
 
-		ax[0].set_title('Target - '+np.str(i_ind))
+		ax[0].set_title('Target - '+str(i_ind))
 		ax[0].plot(w_plot,flux_plot)
 		if len(l_range) > 0:
 			for j in range(len(l_range)):
@@ -2912,11 +2912,11 @@ def region_select_ms(target,template=None,tar_stretch=True, temp_stretch=True,re
 		#---- Read in the Target -----
 		if header_wave == 'Single':
 			flux=hdulist[i_ind].data
-			w0=np.float(hdulist[i_ind].header['CRVAL1'])
-			dw=np.float(hdulist[i_ind].header['CDELT1'])
+			w0=float(hdulist[i_ind].header['CRVAL1'])
+			dw=float(hdulist[i_ind].header['CDELT1'])
 
 			if 'LTV1' in hdulist[i_ind].header:
-				shift=np.float(hdulist[i_ind].header['LTV1'])
+				shift=float(hdulist[i_ind].header['LTV1'])
 				w0=w0-shift*dw
 
 			w0=w0 * w_mult
@@ -2928,7 +2928,7 @@ def region_select_ms(target,template=None,tar_stretch=True, temp_stretch=True,re
 			flux = hdulist[t_order].data[i_ind]
 			
 			w = hdulist[1].data[i_ind]*w_mult
-			dw=(np.max(w) - np.min(w))/np.float(w.size)
+			dw=(np.max(w) - np.min(w))/float(w.size)
 
 		print(header_wave)
 		print(order,t_order,i_ind)
@@ -2988,16 +2988,16 @@ def region_select_ms(target,template=None,tar_stretch=True, temp_stretch=True,re
 				print('Aborting...')
 				return 
 
-			w_type = np.float(w_sol_str.split('spec')[1:][order[i]].split(' ')[3])
+			w_type = float(w_sol_str.split('spec')[1:][order[i]].split(' ')[3])
 			if w_type != 0:
 				print('Your header wavelength solution is not linear')
 				print('Non-linear wavelength solutions are not currently supported')
 				print('Aborting...')
 				return 
 				
-			w0 = np.float(w_sol_str.split('spec')[1:][order[i]].split(' ')[5])
-			dw = np.float(w_sol_str.split('spec')[1:][order[i]].split(' ')[6])
-			z = np.float(w_sol_str.split('spec')[1:][order[i]].split(' ')[7])
+			w0 = float(w_sol_str.split('spec')[1:][order[i]].split(' ')[5])
+			dw = float(w_sol_str.split('spec')[1:][order[i]].split(' ')[6])
+			z = float(w_sol_str.split('spec')[1:][order[i]].split(' ')[7])
 
 			w = ((np.arange(flux.size)*dw+w0)/(1+z))*w_mult
 
@@ -3005,11 +3005,11 @@ def region_select_ms(target,template=None,tar_stretch=True, temp_stretch=True,re
 		#---- Read in the Template -----
 		if header_wave == 'Single':
 			t_flux=t_hdulist[i_ind].data
-			t_w0=np.float(t_hdulist[i_ind].header['CRVAL1'])
-			t_dw=np.float(t_hdulist[i_ind].header['CDELT1'])
+			t_w0=float(t_hdulist[i_ind].header['CRVAL1'])
+			t_dw=float(t_hdulist[i_ind].header['CDELT1'])
 
 			if 'LTV1' in t_hdulist[i_ind].header:
-				t_shift=np.float(t_hdulist[i_ind].header['LTV1'])
+				t_shift=float(t_hdulist[i_ind].header['LTV1'])
 				t_w0=t_w0-t_shift*t_dw
 
 			t_w0=t_w0 * w_mult
@@ -3021,7 +3021,7 @@ def region_select_ms(target,template=None,tar_stretch=True, temp_stretch=True,re
 			t_flux = t_hdulist[temp_order].data[i_ind]
 			
 			t_w = t_hdulist[1].data[i_ind]*w_mult
-			t_dw=(np.max(t_w) - np.min(t_w))/np.float(t_w.size)
+			t_dw=(np.max(t_w) - np.min(t_w))/float(t_w.size)
 
 		if header_wave == True:
 			t_flux = t_hdulist[temp_order].data[i_ind]
@@ -3058,16 +3058,16 @@ def region_select_ms(target,template=None,tar_stretch=True, temp_stretch=True,re
 				print('Aborting...')
 				return 
 
-			w_type = np.float(w_sol_str.split('spec')[1:][order[i]].split(' ')[3])
+			w_type = float(w_sol_str.split('spec')[1:][order[i]].split(' ')[3])
 			if w_type != 0:
 				print('Your header wavelength solution is not linear')
 				print('Non-linear wavelength solutions are not currently supported')
 				print('Aborting...')
 				return 
 				
-			t_w0 = np.float(w_sol_str.split('spec')[1:][order[i]].split(' ')[5])
-			t_dw = np.float(w_sol_str.split('spec')[1:][order[i]].split(' ')[6])
-			z = np.float(w_sol_str.split('spec')[1:][order[i]].split(' ')[7])
+			t_w0 = float(w_sol_str.split('spec')[1:][order[i]].split(' ')[5])
+			t_dw = float(w_sol_str.split('spec')[1:][order[i]].split(' ')[6])
+			z = float(w_sol_str.split('spec')[1:][order[i]].split(' ')[7])
 
 			t_w = ((np.arange(t_flux.size)*t_dw+t_w0)/(1+z))*w_mult
 
@@ -3091,7 +3091,7 @@ def region_select_ms(target,template=None,tar_stretch=True, temp_stretch=True,re
 	
 		if ((w.size > 0) &(t_w.size > 0)):
 
-			ax[0].set_title('Target - '+np.str(i_ind))
+			ax[0].set_title('Target - '+str(i_ind))
 			ax[0].plot(w,flux)
 			if len(l_range) > 0:
 				for j in range(len(l_range)):
@@ -3114,8 +3114,8 @@ def region_select_ms(target,template=None,tar_stretch=True, temp_stretch=True,re
 					i_reg = np.where(reg_order == i_ind)[0][0]
 					n_regions=len(str(w_string[i_reg]).split('-'))-1
 					for j in range(n_regions):
-						w_reg_start = np.float(w_string[i_reg].split(',')[j].split('-')[0])
-						w_reg_end = np.float(w_string[i_reg].split(',')[j].split('-')[1])
+						w_reg_start = float(w_string[i_reg].split(',')[j].split('-')[0])
+						w_reg_end = float(w_string[i_reg].split(',')[j].split('-')[1])
 						ax[0].axvline(w_reg_start,ls='-',color='grey')
 						ax[0].axvline(w_reg_end,ls='--',color='grey')
 						ax[1].axvline(w_reg_start,ls='-',color='grey')
@@ -3127,7 +3127,7 @@ def region_select_ms(target,template=None,tar_stretch=True, temp_stretch=True,re
 			        	   np.median(flux)+np.median(flux)*0.5])
 			#ax[0].grid(b=True,which='both',axis='both')
 	
-			ax[1].set_title('Template - '+np.str(i_ind))
+			ax[1].set_title('Template - '+str(i_ind))
 			ax[1].plot(t_w,t_flux)
 			if len(l_range) > 0:
 				for j in range(len(l_range)):
@@ -3215,12 +3215,12 @@ def sex2dd(ra,dec,results=False):
     
     
     if type(ra) is np.ndarray:
-        rah=np.array([np.float(ra[d][0:2]) for d in range(ra.size)])
-        ram=np.array([np.float(ra[d][3:5]) for d in range(ra.size)])
-        ras=np.array([np.float(ra[d][6:]) for d in range(ra.size)])
-        decd=np.array([np.float(dec[d][0:3]) for d in range(ra.size)])
-        decm=np.array([np.float(dec[d][4:6]) for d in range(ra.size)])
-        decs=np.array([np.float(dec[d][7:]) for d in range(ra.size)])      
+        rah=np.array([float(ra[d][0:2]) for d in range(ra.size)])
+        ram=np.array([float(ra[d][3:5]) for d in range(ra.size)])
+        ras=np.array([float(ra[d][6:]) for d in range(ra.size)])
+        decd=np.array([float(dec[d][0:3]) for d in range(ra.size)])
+        decm=np.array([float(dec[d][4:6]) for d in range(ra.size)])
+        decs=np.array([float(dec[d][7:]) for d in range(ra.size)])      
         radd=((rah+ram/60.0+ras/3600.0)/24.0)*360.0
         for i in range(decd.size):
             if dec[i][0] == '+':
@@ -3229,12 +3229,12 @@ def sex2dd(ra,dec,results=False):
                 decdd=-(np.abs(decd)+decm/60.0+decs/3600.0)
 
     if type(ra) is str:
-        rah=np.array(np.float(ra[0:2]))
-        ram=np.array(np.float(ra[3:5]))
-        ras=np.array(np.float(ra[6:]))
-        decd=np.array(np.float(dec[0:3]))
-        decm=np.array(np.float(dec[4:6]))
-        decs=np.array(np.float(dec[7:]))
+        rah=np.array(float(ra[0:2]))
+        ram=np.array(float(ra[3:5]))
+        ras=np.array(float(ra[6:]))
+        decd=np.array(float(dec[0:3]))
+        decm=np.array(float(dec[4:6]))
+        decs=np.array(float(dec[7:]))
         radd=((rah+ram/60.0+ras/3600.0)/24.0)*360.0
         if dec[0] == '+':
             decdd=(decd+decm/60.0+decs/3600.0)
@@ -3413,7 +3413,7 @@ def spec_trim(w_tar,f,w_range,temp_trim,trim_style='clip'):
 			w_start=str(w_range).split(',')[j].split('-')[0]
 			w_end=str(w_range).split(',')[j].split('-')[1]
 			
-			t_ind[(w_tar >= np.float(w_start)) & (w_tar <= np.float(w_end))] = True
+			t_ind[(w_tar >= float(w_start)) & (w_tar <= float(w_end))] = True
 
 		if temp_trim != '*':
 
@@ -3422,29 +3422,29 @@ def spec_trim(w_tar,f,w_range,temp_trim,trim_style='clip'):
 			for j in range(n_regions+1):
 				if j == 0:
 					w_start=str(temp_trim).split('-')[j]
-					if np.min(w_tar) < np.float(w_start):
-						t_ind[w_tar <= np.float(w_start)] = False
+					if np.min(w_tar) < float(w_start):
+						t_ind[w_tar <= float(w_start)] = False
 
 				if (j > 0) & (j < n_regions-1):
 					i_range=str(temp_trim).split('-')[j]
 					w_start=i_range.split(',')[0]
 					w_end=i_range.split(',')[1]
-					if (np.min(w_tar) > np.float(w_start)) & (np.min(w_tar) < np.float(w_end)):
-						t_ind[w_tar < np.float(w_end)] = False
+					if (np.min(w_tar) > float(w_start)) & (np.min(w_tar) < float(w_end)):
+						t_ind[w_tar < float(w_end)] = False
 
-					if (np.min(w_tar) < np.float(w_start)) & (np.max(w_tar) > np.float(w_end)):
-						t_ind[(w_tar > np.float(w_start)) & 
-								(w_tar < np.float(w_end))] = False
+					if (np.min(w_tar) < float(w_start)) & (np.max(w_tar) > float(w_end)):
+						t_ind[(w_tar > float(w_start)) & 
+								(w_tar < float(w_end))] = False
 
-					if (np.max(w_tar) > np.float(w_start)) & (np.max(w_tar) < np.float(w_end)):
-						t_ind[w_tar > np.float(w_start)] = False
+					if (np.max(w_tar) > float(w_start)) & (np.max(w_tar) < float(w_end)):
+						t_ind[w_tar > float(w_start)] = False
 
 				if j == n_regions:
 					w_end=str(temp_trim).split('-')[-1]
-					if (np.max(w_tar) < np.float(w_end)):
-						t_ind[w_tar > np.float(w_end)] = False
-					if (np.min(w_tar) > np.float(w_end)):
-						t_ind[w_tar > np.float(w_end)] = False
+					if (np.max(w_tar) < float(w_end)):
+						t_ind[w_tar > float(w_end)] = False
+					if (np.min(w_tar) > float(w_end)):
+						t_ind[w_tar > float(w_end)] = False
 
 	if ((temp_trim != '*') & (w_range == '*')):
 
@@ -3455,8 +3455,8 @@ def spec_trim(w_tar,f,w_range,temp_trim,trim_style='clip'):
 		for j in range(n_regions):
 			w_start=str(temp_trim).split(',')[j].split('-')[0]
 			w_end=str(temp_trim).split(',')[j].split('-')[1]
-			t_ind[(w_tar >= np.float(w_start)) & 
-				(w_tar <= np.float(w_end))] = True
+			t_ind[(w_tar >= float(w_start)) & 
+				(w_tar <= float(w_end))] = True
 
 	if ((w_range == '*') & (temp_trim == '*')):
 		t_ind = np.ones(w_tar.size,dtype=bool)
@@ -3553,11 +3553,11 @@ def spec_ccf(f_s,f_t,m,v_spacing):
 		if ccf_i < 0:
 			ccf[i] = (np.sum( f_s_ccf[:ccf_i] * 
 			                 np.roll(f_t_ccf,ccf_i)[:ccf_i] ) / 
-			          np.float(f_s_ccf[:ccf_i].size))
+			          float(f_s_ccf[:ccf_i].size))
 		if ccf_i >=0:
 			ccf[i] = (np.sum( f_s_ccf[ccf_i:] * 
 			                 np.roll(f_t_ccf,ccf_i)[ccf_i:] ) / 
-					  np.float(f_s_ccf[ccf_i:].size))
+					  float(f_s_ccf[ccf_i:].size))
 
 	ccf_v = (np.arange(ccf.size)-(ccf.size-1)//2)*v_spacing
 
@@ -3610,8 +3610,8 @@ def td_gaussian(xy_ins, amplitude, xo, yo, sigma_x, sigma_y, theta, offset):
 
 	'''
 	x,y = xy_ins
-	xo = np.float(xo)
-	yo = np.float(yo)    
+	xo = float(xo)
+	yo = float(yo)    
 	a = (np.cos(theta)**2)/(2*sigma_x**2) + (np.sin(theta)**2)/(2*sigma_y**2)
 	b = -(np.sin(2*theta))/(4*sigma_x**2) + (np.sin(2*theta))/(4*sigma_y**2)
 	c = (np.sin(theta)**2)/(2*sigma_x**2) + (np.cos(theta)**2)/(2*sigma_y**2)
@@ -3930,15 +3930,15 @@ def plot_bfs(tar,tar_spec,f_trim=20,title='',savedir=None):
 		if fit_int[0] >= fit_int[1]:
 			# Primary is first
 			print('Primary is first')
-			l1 = 'Amp1: '+np.str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2.0*np.pi),3)) + ', RV1={:0.2f}km/s'.format(gs_fit[1]) #+ ', RV1={:0.2f}km/s'.format(gs_fit[1])
-			l2 = 'Amp2: '+np.str(np.round(gs_fit[3]*gs_fit[5]*np.sqrt(2.0*np.pi),3)) + ', RV2={:0.2f}km/s'.format(gs_fit[4]) #+ ', RV2={:0.2f}km/s'.format(gs_fit[4])
+			l1 = 'Amp1: '+str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2.0*np.pi),3)) + ', RV1={:0.2f}km/s'.format(gs_fit[1]) #+ ', RV1={:0.2f}km/s'.format(gs_fit[1])
+			l2 = 'Amp2: '+str(np.round(gs_fit[3]*gs_fit[5]*np.sqrt(2.0*np.pi),3)) + ', RV2={:0.2f}km/s'.format(gs_fit[4]) #+ ', RV2={:0.2f}km/s'.format(gs_fit[4])
 			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[0],gs_fit[1], gs_fit[2],gs_fit[6]), lw=1,ls='--',color=CP[0], label=l1)
 			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[3],gs_fit[4], gs_fit[5],gs_fit[6]), lw=1,ls='--',color='crimson', label=l2)
 		else:
 			# Primary is second
 			print('Primary is second')
-			l1 = 'Amp1: '+np.str(np.round(gs_fit[3]*gs_fit[5]*np.sqrt(2.0*np.pi),3)) + ', RV1={:0.2f}km/s'.format(gs_fit[4]) #+ ', RV2={:0.2f}km/s'.format(gs_fit[4])
-			l2 = 'Amp2: '+np.str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2.0*np.pi),3)) + ', RV2={:0.2f}km/s'.format(gs_fit[1]) #+ ', RV1={:0.2f}km/s'.format(gs_fit[1])
+			l1 = 'Amp1: '+str(np.round(gs_fit[3]*gs_fit[5]*np.sqrt(2.0*np.pi),3)) + ', RV1={:0.2f}km/s'.format(gs_fit[4]) #+ ', RV2={:0.2f}km/s'.format(gs_fit[4])
+			l2 = 'Amp2: '+str(np.round(gs_fit[0]*gs_fit[2]*np.sqrt(2.0*np.pi),3)) + ', RV2={:0.2f}km/s'.format(gs_fit[1]) #+ ', RV1={:0.2f}km/s'.format(gs_fit[1])
 			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[3],gs_fit[4], gs_fit[5],gs_fit[6]), lw=1,ls='--',color=CP[0], label=l1)
 			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[0],gs_fit[1], gs_fit[2],gs_fit[6]), lw=1,ls='--',color='crimson', label=l2)
 		ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[0],gs_fit[1], gs_fit[2],gs_fit[6])+gaussian_off(vel[f_trim:-f_trim], gs_fit[3],gs_fit[4], gs_fit[5],gs_fit[6])-gs_fit[6], lw=2,ls='-',color='orange',zorder=-10,alpha=0.9)
@@ -3950,6 +3950,18 @@ def plot_bfs(tar,tar_spec,f_trim=20,title='',savedir=None):
 			savename = os.path.join(savedir,os.path.basename(tar[i])+'.png')
 			fig.savefig(savename,dpi=300)
 			print('Saved to',savename)
+			
+			# Saving pickle files
+			savename_pkl = os.path.join(savedir,os.path.basename(tar[i])+'.pkl')
+			res = {}
+			res['vel'] = vel
+			res['bf'] = bf
+			res['bf_smooth'] = bf_smooth
+			res['fit_int'] = fit_int
+			res['f_trim'] = f_trim
+			res['gs_fit'] = gs_fit
+			pkl.dump(res,open(savename_pkl,'wb'))
+			print('Saved to',savename_pkl)
 
 		
 
@@ -4008,7 +4020,7 @@ def plot_rvs(df,df_bin,ax=None,savename=None):
 	    print('Saved to', savename)
 
 
-def df_from_tarspec(tar,tarspec,inst):
+def df_from_tarspec(tar,tarspec,inst,targetname=''):
     """
     df_from_tarspec(tar,tar_spec)
     """
@@ -4043,7 +4055,7 @@ def df_from_tarspec(tar,tarspec,inst):
     df['files'] = [i.split('[')[0] for i in df.name.values]
     df['order'] = [int(i.split('[')[1].replace(']','')) for i in df.name.values]
     if inst =='HPF':
-        df['bjd'] = [hpfspec.HPFSpectrum(i,verbose=False).bjd for i in df.files.values]
+        df['bjd'] = [hpfspec.HPFSpectrum(i,verbose=False,targetname=targetname).bjd for i in df.files.values]
     elif inst=='APOGEE':
         df['bjd'] = [apogee.APSpec(i,verbose=False).bjd for i in df.files.values]
     else:

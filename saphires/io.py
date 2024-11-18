@@ -312,10 +312,10 @@ def read_pkl(spectra_list,temp=False,combine_all=True,norm=True,w_mult=1.0,
 			t_w = t_w*w_mult
 
 			if in_type in direct:
-				w_range_out = np.str(np.int(np.min(t_w)))+'-'+np.str(np.int(np.max(t_w)))
+				w_range_out = str(int(np.min(t_w)))+'-'+str(int(np.max(t_w)))
 			if in_type in ord_list:
 				if w_range[j] == '*':
-					w_range_out = np.str(np.int(np.min(t_w)))+'-'+np.str(np.int(np.max(t_w)))
+					w_range_out = str(int(np.min(t_w)))+'-'+str(int(np.max(t_w)))
 				else:
 					w_range_out = w_range[j]
 
@@ -339,14 +339,14 @@ def read_pkl(spectra_list,temp=False,combine_all=True,norm=True,w_mult=1.0,
 
 			t_flux = 1.0 - t_flux
 
-			w_min=np.int(np.min(t_w))
-			w_max=np.int(np.max(t_w))
+			w_min=int(np.min(t_w))
+			w_max=int(np.max(t_w))
 
 			t_dw = np.median(t_w - np.roll(t_w,1))
 
 			t_f_names_out=np.append(t_f_names_out,
-			                        t_f_names[i]+'['+np.str(j_ind)+']['+np.str(w_min)+'-'+
-			                        np.str(w_max)+']')
+			                        t_f_names[i]+'['+str(j_ind)+']['+str(w_min)+'-'+
+			                        str(w_max)+']')
 
 			t_spectra[t_f_names_out[-1]]={'nflux': t_flux,
 										  'nwave': t_w,
@@ -374,8 +374,8 @@ def read_pkl(spectra_list,temp=False,combine_all=True,norm=True,w_mult=1.0,
 			if t_f_names_out.size == 1:
 					w_range_all = t_spectra[t_f_names_out[i]]['w_region']
 
-		w_min=np.int(np.min(w_all))
-		w_max=np.int(np.max(w_all))
+		w_min=int(np.min(w_all))
+		w_max=int(np.max(w_all))
 
 		t_dw = np.median(w_all - np.roll(w_all,1))
 
@@ -599,17 +599,17 @@ def read_fits(spectra_list,temp=False,w_mult=1.0,combine_all=True,norm=True,
 		t_flux=1.0-t_flux
 
 		if in_type in direct:
-				w_range_out = np.str(np.int(np.min(t_w)))+'-'+np.str(np.int(np.max(t_w)))
+				w_range_out = str(int(np.min(t_w)))+'-'+str(int(np.max(t_w)))
 		if in_type in ord_list:
 			if w_range[i] == '*':
-				w_range_out = np.str(np.int(np.min(t_w)))+'-'+np.str(np.int(np.max(t_w)))
+				w_range_out = str(int(np.min(t_w)))+'-'+str(int(np.max(t_w)))
 			else:
 				w_range_out = w_range[i]
 
 
 		t_f_names_out=np.append(t_f_names_out,
-			                        t_f_names[i]+'['+np.str(order[i])+']['+np.str(np.int(np.min(t_w)))+'-'+
-			                        np.str(np.int(np.max(t_w)))+']')
+			                        t_f_names[i]+'['+str(order[i])+']['+str(int(np.min(t_w)))+'-'+
+			                        str(int(np.max(t_w)))+']')
 
 		t_spectra[t_f_names_out[-1]]={'nflux': t_flux,
 									  'nwave': t_w,
@@ -637,8 +637,8 @@ def read_fits(spectra_list,temp=False,w_mult=1.0,combine_all=True,norm=True,
 			if t_f_names_out.size == 1:
 					w_range_all = t_spectra[t_f_names_out[i]]['w_region']
 
-		w_min=np.int(np.min(w_all))
-		w_max=np.int(np.max(w_all))
+		w_min=int(np.min(w_all))
+		w_max=int(np.max(w_all))
 
 		t_dw = np.median(w_all - np.roll(w_all,1))
 
@@ -959,17 +959,17 @@ def read_ms(spectra_list,temp=False,w_mult=1.0,combine_all=True,norm=True,
 		t_flux=1.0-t_flux
 
 		if in_type in direct:
-				w_range_out = np.str(np.int(np.min(t_w)))+'-'+np.str(np.int(np.max(t_w)))
+				w_range_out = str(int(np.min(t_w)))+'-'+str(int(np.max(t_w)))
 		if in_type in ord_list:
 			if w_range[i] == '*':
-				w_range_out = np.str(np.int(np.min(t_w)))+'-'+np.str(np.int(np.max(t_w)))
+				w_range_out = str(int(np.min(t_w)))+'-'+str(int(np.max(t_w)))
 			else:
 				w_range_out = w_range[i]
 
 
 		t_f_names_out=np.append(t_f_names_out,
-			                        t_f_names[i]+'['+np.str(order[i])+']['+np.str(np.int(np.min(t_w)))+'-'+
-			                        np.str(np.int(np.max(t_w)))+']')
+			                        t_f_names[i]+'['+str(order[i])+']['+str(int(np.min(t_w)))+'-'+
+			                        str(int(np.max(t_w)))+']')
 
 		t_spectra[t_f_names_out[-1]]={'nflux': t_flux,
 									  'nwave': t_w,
@@ -997,8 +997,8 @@ def read_ms(spectra_list,temp=False,w_mult=1.0,combine_all=True,norm=True,
 			if t_f_names_out.size == 1:
 					w_range_all = t_spectra[t_f_names_out[i]]['w_region']
 
-		w_min=np.int(np.min(w_all))
-		w_max=np.int(np.max(w_all))
+		w_min=int(np.min(w_all))
+		w_max=int(np.max(w_all))
 
 		t_dw = np.median(w_all - np.roll(w_all,1))
 
@@ -1209,10 +1209,10 @@ def read_vars(w,f,name,w_file=None,temp=False,combine_all=True,norm=True,w_mult=
 			t_w = w[j_ind]
 
 		if wave_reg == False:
-			w_range_out = np.str(np.int(np.min(t_w)))+'-'+np.str(np.int(np.max(t_w)))
+			w_range_out = str(int(np.min(t_w)))+'-'+str(int(np.max(t_w)))
 		if wave_reg == True:
 			if w_range[j] == '*':
-				w_range_out = np.str(np.int(np.min(t_w)))+'-'+np.str(np.int(np.max(t_w)))
+				w_range_out = str(int(np.min(t_w)))+'-'+str(int(np.max(t_w)))
 			else:
 				w_range_out = w_range[j]
 
@@ -1231,14 +1231,14 @@ def read_vars(w,f,name,w_file=None,temp=False,combine_all=True,norm=True,w_mult=
 
 		t_flux = 1.0 - t_flux
 
-		w_min=np.int(np.min(t_w))
-		w_max=np.int(np.max(t_w))
+		w_min=int(np.min(t_w))
+		w_max=int(np.max(t_w))
 
 		t_dw = np.median(t_w - np.roll(t_w,1))
 
 		t_f_names_out=np.append(t_f_names_out,
-		                        name+'['+np.str(j_ind)+']['+np.str(w_min)+'-'+
-		                        np.str(w_max)+']')
+		                        name+'['+str(j_ind)+']['+str(w_min)+'-'+
+		                        str(w_max)+']')
 
 		t_spectra[t_f_names_out[-1]]={'nflux': t_flux,
 									  'nwave': t_w,
@@ -1266,8 +1266,8 @@ def read_vars(w,f,name,w_file=None,temp=False,combine_all=True,norm=True,w_mult=
 			if t_f_names_out.size == 1:
 					w_range_all = t_spectra[t_f_names_out[i]]['w_region']
 
-		w_min=np.int(np.min(w_all))
-		w_max=np.int(np.max(w_all))
+		w_min=int(np.min(w_all))
+		w_max=int(np.max(w_all))
 
 		t_dw = np.median(w_all - np.roll(w_all,1))
 
@@ -1330,9 +1330,13 @@ def save(t_f_names,t_spectra,outname,text_out=True):
 	return 
 
 
-def read_ms_hpf(spectra_list,temp=False,w_mult=1.0,combine_all=True,norm=True,
+def read_ms_hpf(spectra_list,targetname='',temp=False,w_mult=1.0,combine_all=True,norm=True,
     trim_style='clip',header_wave='HPF',
     norm_w_width=200.0,norm_maxiter=15,norm_lower=0.3,norm_upper=2.0,norm_nord=3):
+	"""
+	INPUT:
+		targetname - name of the target
+	"""
 	
 	in_type = spectra_list.split('.')[-1] # 'ls'
 
@@ -1390,7 +1394,7 @@ def read_ms_hpf(spectra_list,temp=False,w_mult=1.0,combine_all=True,norm=True,
 				print('i=0,running RV')
 				print('##################################################')
 				print('##################################################')
-				H = hpfspec.HPFSpectrum(filename=t_f_names[i],verbose=True,ccf_redshift=True)
+				H = hpfspec.HPFSpectrum(filename=t_f_names[i],verbose=True,ccf_redshift=True,targetname=targetname)
 				RV = H.rv
 				print('i=0,RV=',RV)
 			else:
@@ -1399,7 +1403,7 @@ def read_ms_hpf(spectra_list,temp=False,w_mult=1.0,combine_all=True,norm=True,
 				print('i=0,skipping running RV')
 				print('##################################################')
 				print('##################################################')
-				H = hpfspec.HPFSpectrum(filename=t_f_names[i],verbose=True,rv=RV,ccf_redshift=False)
+				H = hpfspec.HPFSpectrum(filename=t_f_names[i],verbose=True,rv=RV,ccf_redshift=False,targetname=targetname)
 				print(i,'RV=',RV)
 			print('Order=',order[i])
 			t_w = H.w_shifted[order[i]]
@@ -1432,17 +1436,17 @@ def read_ms_hpf(spectra_list,temp=False,w_mult=1.0,combine_all=True,norm=True,
 		t_flux=1.0-t_flux
 
 		if in_type in direct:
-				w_range_out = np.str(np.int(np.min(t_w)))+'-'+np.str(np.int(np.max(t_w)))
+				w_range_out = str(int(np.min(t_w)))+'-'+str(int(np.max(t_w)))
 		if in_type in ord_list:
 			if w_range[i] == '*':
-				w_range_out = np.str(np.int(np.min(t_w)))+'-'+np.str(np.int(np.max(t_w)))
+				w_range_out = str(int(np.min(t_w)))+'-'+str(int(np.max(t_w)))
 			else:
 				w_range_out = w_range[i]
 
 
 		t_f_names_out=np.append(t_f_names_out,
-			                        t_f_names[i]+'['+np.str(order[i])+']['+np.str(np.int(np.min(t_w)))+'-'+
-			                        np.str(np.int(np.max(t_w)))+']')
+			                        t_f_names[i]+'['+str(order[i])+']['+str(int(np.min(t_w)))+'-'+
+			                        str(int(np.max(t_w)))+']')
 
 		t_spectra[t_f_names_out[-1]]={'nflux': t_flux,
 									  'nwave': t_w,
@@ -1470,8 +1474,8 @@ def read_ms_hpf(spectra_list,temp=False,w_mult=1.0,combine_all=True,norm=True,
 			if t_f_names_out.size == 1:
 					w_range_all = t_spectra[t_f_names_out[i]]['w_region']
 
-		w_min=np.int(np.min(w_all))
-		w_max=np.int(np.max(w_all))
+		w_min=int(np.min(w_all))
+		w_max=int(np.max(w_all))
 
 		t_dw = np.median(w_all - np.roll(w_all,1))
 
