@@ -64,8 +64,15 @@ Note for APOGEE, currently the orders need to be in decreasing order (we should 
 
 You can see the documentation for the original SAPHIRES code here: [documentation](https://saphires.readthedocs.io/en/latest/index.html).
 
+## Notes on HPF
+If having issues, then try changing:
+- '--velwidth 300' # try changing values somewhere from 100 to 1000
+- 'thres = np.percentile(_y,95)' in bf.py # might need to increase the threshold on this if only really one peak, try to make e.g., 99.5 or something
+- Try removing low SNR observations
+- Currently only implemented for 4 HPF orders
+- 
+
 # Todo
-- Add example for HPF
 - Add further documentation strings
 - Add more robust RV peak finding algorithm
 - Improve RV error estimate (currently just STD of the three orders in APOGEE, which is not the best)

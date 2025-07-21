@@ -666,9 +666,9 @@ def analysis(t_f_names,t_spectra,sb='sb1',fit_trim=20,text_out=False,text_name=F
 					_y = bf_smooth[fit_trim:-fit_trim]
 					#import matplotlib.pyplot as plt
 					#plt.plot(_x,_y)
-					#thres = np.percentile(_y,95) # might need to increase the threshold on this if only really one peak
+					thres = np.percentile(_y,95) # might need to increase the threshold on this if only really one peak
 					#thres = np.percentile(_y,99)
-					thres = np.percentile(_y,99.5)
+					#thres = np.percentile(_y,99.5)
 					#thres = np.percentile(_y,80)
 					peak_ind, peak_res = scipy.signal.find_peaks(_y,height=thres)
 					df = pd.DataFrame(zip(peak_ind,peak_res['peak_heights']),columns=['ind','heights'])
