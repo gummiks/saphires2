@@ -11,12 +11,14 @@ import argparse
 import glob
 import matplotlib
 import sys
+import hpfspec
+import pdb
 
 OUTDIR = '../output/'
 
-def prepare_hpf_lsfiles(targetfolder,tempfile,orders,savename_targ,savename_temp,overwrite=False):
+def prepare_hpf_lsfiles(targetfolder,tempfile,orders,savename_targ,savename_temp,overwrite=False,snmin=10):
     """
-    Prepare ls files for APOGEE spectra
+    Prepare ls files for HPF spectra
 
     INPUT:
         targetfolder: folder with HPF spectra
@@ -50,8 +52,15 @@ def prepare_hpf_lsfiles(targetfolder,tempfile,orders,savename_targ,savename_temp
 
     # Read in files
     files = sorted(glob.glob(targetfolder+'/*.fits'))
-    files = [os.path.abspath(f) for f in files]
+    files = np.array([os.path.abspath(f) for f in files])
     print('Found {} files'.format(len(files)))
+    HLS = hpfspec.HPFSpecList(filelist=files)
+    sn18 = np.array(HLS.sn18)
+    print(sn18)
+    mm = sn18 > snmin
+    print('Found {} files < {}. Removing'.format(np.sum(~mm),snmin))
+    files = files[mm]
+    #pdb.set_trace()
 
     tempfile = os.path.abspath(tempfile)
 
@@ -112,7 +121,8 @@ def prepare_apogee_lsfiles(targetfolder,tempfile,orders,savename_targ,savename_t
     saph.utils.save_filenames_to_lsfile([tempfile],orders,w_range_temp,ls_file=savename_temp)
     print('Saved to {}'.format(savename_temp))
 
-def run_bf_target(targetfolder,targetname,tempfile,dir_save,inst,orders=[2,1,0],R=55000,p_rv=[5,-50],plot_wilson=True,vel_width=500,fit_trim=20,sb='sb22',overwrite=True):
+def run_bf_target(targetfolder,targetname,tempfile,dir_save,inst,orders=[2,1,0],R=55000,p_rv=[5,-50],
+                  plot_wilson=True,vel_width=500,fit_trim=20,sb='sb22',prof='g',overwrite=True,snmin=10):
     """
     Run bf on target for a given ls_target file and ls_temp file
 
@@ -160,7 +170,8 @@ def run_bf_target(targetfolder,targetname,tempfile,dir_save,inst,orders=[2,1,0],
                             orders,
                             savename_targ=filename_targ_ls,
                             savename_temp=filename_temp_ls,
-                            overwrite=overwrite)
+                            overwrite=overwrite,
+                            snmin=snmin)
     elif inst=='APOGEE':
         prepare_apogee_lsfiles(targetfolder,
                                tempfile,
@@ -176,18 +187,29 @@ def run_bf_target(targetfolder,targetname,tempfile,dir_save,inst,orders=[2,1,0],
     temp = saphires.io.read_ms_hpf(filename_temp_ls,header_wave=inst,temp=True)
     tar_spec = saph.utils.prepare(tar,tar_spec,temp)#,trim_style='lin',cr_trim=-np.inf)
     tar_spec = saph.bf.compute(tar,tar_spec,vel_width=vel_width)
-    tar_spec = saph.bf.analysis(tar,tar_spec,R=R,sb=sb,single_plot=True,p_rv=p_rv,fit_trim=fit_trim)
+    tar_spec = saph.bf.analysis(tar,tar_spec,R=R,sb=sb,single_plot=True,p_rv=p_rv,fit_trim=fit_trim,prof=prof)
     saph.utils.plot_target_template(tar,tar_spec,temp,savedir=dir_save_spectra)
-    saph.utils.plot_bfs(tar,tar_spec,title='Object={}'.format(targetname),savedir=dir_save_bf)
+    if sb=='sb22':
+        saph.utils.plot_bfs(tar,tar_spec,title='Object={}'.format(targetname),savedir=dir_save_bf)
+    elif sb=='sb1':
+        saph.utils.plot_bfs_sb1(tar,tar_spec,title='Object={}'.format(targetname),savedir=dir_save_bf)
+    else:
+        print('no plotting of BFs')
+
     fig, ax = plt.subplots()
-    df_unbin, df_bin = saph.utils.df_from_tarspec(tar,tar_spec,inst=inst,targetname=targetname)
-    saph.utils.plot_rvs(df_unbin,df_bin,savename=filename_rv)
+
+    df_unbin, df_bin = saph.utils.df_from_tarspec(tar,tar_spec,inst=inst,targetname=targetname,sb=sb)
+    saph.utils.plot_rvs(df_unbin,df_bin,savename=filename_rv,sb=sb)
     ax.set_title('Inst={}, Target={}'.format(inst,targetname))
 
-    if plot_wilson:
-        print('Plotting Wilson')
-        saph.utils.wilson_mass_ratio(df_unbin.bf_rv1.values,df_unbin.bf_rv2.values,plot=True,savename=filename_plot_wilson1,bjd=df_unbin.bjd.values)
-        saph.utils.wilson_mass_ratio(df_bin.rv1.values,df_bin.rv2.values,plot=True,savename=filename_plot_wilson2,bjd=df_bin.bjd.values)
+    try:
+        if plot_wilson:
+            print('Plotting Wilson')
+            saph.utils.wilson_mass_ratio(df_unbin.bf_rv1.values,df_unbin.bf_rv2.values,plot=True,savename=filename_plot_wilson1,bjd=df_unbin.bjd.values)
+            saph.utils.wilson_mass_ratio(df_bin.rv1.values,df_bin.rv2.values,plot=True,savename=filename_plot_wilson2,bjd=df_bin.bjd.values)
+    except Exception as e:
+        print('Error with Wilson plot')
+        print(e)
 
     df_unbin.to_csv(filename_df_unbin,index=False)
     print('Saved to ',filename_df_unbin)
@@ -196,7 +218,8 @@ def run_bf_target(targetfolder,targetname,tempfile,dir_save,inst,orders=[2,1,0],
 
 
 if __name__=="__main__":
-    matplotlib.use("agg")
+    #matplotlib.use("agg")
+    matplotlib.use("qtagg")
 
     parser = argparse.ArgumentParser(description='Run BFs on a given target')
     parser.add_argument("Object",type=str,help="Name of object, needs to be SIMBAD/TIC Queryable")
@@ -213,7 +236,9 @@ if __name__=="__main__":
     parser.add_argument("--guessvel",default=[5,-50],help="Initial guess for Gaussian fit (note, this is not used if in SB22 mode, which tries finding the peaks with a peak-finding algorithm)",nargs='+')
     parser.add_argument("--velwidth",type=int,default=500,help="Velocity range to calculate broadening functions")
     parser.add_argument("--fit_trim",type=int,default=20,help="Number of indices on left/right to trim for Gaussian fits (edges noisy)")
+    parser.add_argument("--snmin",type=float,default=5,help="Min SNR")
     parser.add_argument("--inst",type=str,default='APOGEE',help="Instrument, 'HPF', 'APOGEE'")
+    parser.add_argument("--prof",type=str,default='g',help="Prof: 'g' or 'r'")
     parser.add_argument("--overwritels",action='store_true',default=False,help="Overwrite ls target file (if exists already from a previous run)")
     
     args = parser.parse_args()
@@ -231,9 +256,11 @@ if __name__=="__main__":
                   dir_save=args.savefolder,
                   R=args.R,
                   p_rv=args.guessvel,
+                  prof=args.prof,
                   plot_wilson=True,
                   vel_width=args.velwidth,
                   fit_trim = args.fit_trim,
                   sb=args.sb,
-                  overwrite=args.overwritels)
+                  overwrite=args.overwritels,
+                  snmin=args.snmin)
 

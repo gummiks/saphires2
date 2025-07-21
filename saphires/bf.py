@@ -30,6 +30,7 @@ from scipy import interpolate
 import pickle as pkl
 import multiprocessing as mp
 # ----
+import pdb
 
 # ---- Project
 from saphires import utils
@@ -520,27 +521,42 @@ def analysis(t_f_names,t_spectra,sb='sb1',fit_trim=20,text_out=False,text_name=F
 		if sb == "sb1":
 			if prof == 'g':
 				func=utils.gaussian_off
+				print('Using prof = g not implemented for sb1')
+				sys.exit()
 
 				bounds = ([0.0001,rv_low,0.05,-1],[np.inf,rv_high,200,1])
 
-				if p_rv == False:
+				if p_rv == 'False':
+					#print('-------------')
+					#print(p_rv,'p_rv')
 					gs_fit,gs_errors=curve_fit(func,vel[fit_trim:-fit_trim],bf_smooth[fit_trim:-fit_trim],
 											   bounds=bounds)
 				else:
+					#print('- - - - - - - - - ------------')
+					#print(p_rv,'p_rv')
 					gs_fit,gs_errors=curve_fit(func,vel[fit_trim:-fit_trim],bf_smooth[fit_trim:-fit_trim],
 											   bounds=bounds,p0=[0.1,p_rv,10,0])
 
 				fit_int = gs_fit[0]*gs_fit[2]*np.sqrt(2*np.pi)
 
 			if prof == 'r':
+				print('Using prof = r')
+				print('R',R)
+				print('e',e)
+
 				func = utils.make_rot_pro_ip(R,e)
 
-				bounds = ([0.0005,rv_low,0.05,-1],[np.inf,rv_high,200,1])
+				bounds = ([0.0005,rv_low,0.05,-1], # amplitude, rv, vsini, offset
+			              [np.inf,rv_high,200,1])
 
-				if p_rv == False:
+				if p_rv == 'False':
+					#print('-------------')
+					#print(p_rv,'p_rv')
 					gs_fit,gs_errors=curve_fit(func,vel[fit_trim:-fit_trim],bf_smooth[fit_trim:-fit_trim],
-											   bounds=bounds)
+											   bounds=bounds,p0=[0.1,0,3,0])
 				else:
+					#print('- - - - - - - - - ------------')
+					#print(p_rv,'p_rv')
 					gs_fit,gs_errors=curve_fit(func,vel[fit_trim:-fit_trim],bf_smooth[fit_trim:-fit_trim],
 											   bounds=bounds,p0=[0.1,p_rv,20,0])
 
@@ -563,7 +579,7 @@ def analysis(t_f_names,t_spectra,sb='sb1',fit_trim=20,text_out=False,text_name=F
 				bounds = ([0.0005, rv_low,  0.05, 0.0005, rv_low,  0.05, -1],
 						  [np.inf, rv_high, 150,  np.inf, rv_high, 150,    1])
 
-				if p_rv == False:
+				if p_rv == 'False':
 					gs_fit,gs_errors=curve_fit(func,vel[fit_trim:-fit_trim],bf_smooth[fit_trim:-fit_trim],
 											   bounds=bounds)
 				else:
@@ -648,9 +664,11 @@ def analysis(t_f_names,t_spectra,sb='sb1',fit_trim=20,text_out=False,text_name=F
 					print('Peak finding')
 					_x = vel[fit_trim:-fit_trim]
 					_y = bf_smooth[fit_trim:-fit_trim]
-					import matplotlib.pyplot as plt
-					plt.plot(_x,_y)
-					thres = np.percentile(_y,93)
+					#import matplotlib.pyplot as plt
+					#plt.plot(_x,_y)
+					#thres = np.percentile(_y,95) # might need to increase the threshold on this if only really one peak
+					#thres = np.percentile(_y,99)
+					thres = np.percentile(_y,99.5)
 					#thres = np.percentile(_y,80)
 					peak_ind, peak_res = scipy.signal.find_peaks(_y,height=thres)
 					df = pd.DataFrame(zip(peak_ind,peak_res['peak_heights']),columns=['ind','heights'])
@@ -670,6 +688,15 @@ def analysis(t_f_names,t_spectra,sb='sb1',fit_trim=20,text_out=False,text_name=F
 					#	print('Peak={:10.3f}km/s, at index={:10.1f}, height={:10.4f}'.format(_x[iii],iii,heights[_]))
 					print('####################################################')
 					#print(peak_ind)
+					#print(vel[fit_trim:-fit_trim])
+					#print(bf_smooth[fit_trim:-fit_trim])
+					#fig, ax = plt.subplots()
+					#ax.plot(vel,bf_smooth)
+					#ax.plot(vel[fit_trim:-fit_trim],bf_smooth[fit_trim:-fit_trim])
+					#print([0.1,_x[peak_ind[0]],10, 0.1,_x[peak_ind[1]],10, 0])
+					#      x,  A1,             x01,sig1,A2,           x02,sig2,o
+					#fig.show()
+					#pdb.set_trace()
 					gs_fit,gs_errors=curve_fit(func,vel[fit_trim:-fit_trim],bf_smooth[fit_trim:-fit_trim],
 											   bounds=bounds,p0=[0.1,_x[peak_ind[0]],10, 0.1,_x[peak_ind[1]],10, 0])
 					#gs_fit,gs_errors=curve_fit(func,vel[fit_trim:-fit_trim],bf_smooth[fit_trim:-fit_trim],

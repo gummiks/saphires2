@@ -3917,6 +3917,10 @@ def plot_bfs(tar,tar_spec,f_trim=20,title='',savedir=None):
 		bf_smooth = tar_spec[tar[i]]['bf_smooth']
 		bf_rv = tar_spec[tar[i]]['bf_rv']
 		gs_fit = tar_spec[tar[i]]['bf_fits']
+		# should check here which type of extraction was used 'r', 'g' or 'sb22'
+		#print(tar_spec[tar[i]].keys())
+		#print(bf_rv)
+		#print(gs_fit)
 		ax.axvline(bf_rv[0],color=CP[0],alpha=0.5,label='RVPri={:0.2f}km/s'.format(bf_rv[0]))
 		ax.axvline(bf_rv[1],color='crimson',alpha=0.5,label='RVSec={:0.2f}km/s'.format(bf_rv[1]))
 		ax.plot(vel,bf_smooth,color='grey')
@@ -3942,6 +3946,72 @@ def plot_bfs(tar,tar_spec,f_trim=20,title='',savedir=None):
 			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[3],gs_fit[4], gs_fit[5],gs_fit[6]), lw=1,ls='--',color=CP[0], label=l1)
 			ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[0],gs_fit[1], gs_fit[2],gs_fit[6]), lw=1,ls='--',color='crimson', label=l2)
 		ax.plot(vel[f_trim:-f_trim],gaussian_off(vel[f_trim:-f_trim], gs_fit[0],gs_fit[1], gs_fit[2],gs_fit[6])+gaussian_off(vel[f_trim:-f_trim], gs_fit[3],gs_fit[4], gs_fit[5],gs_fit[6])-gs_fit[6], lw=2,ls='-',color='orange',zorder=-10,alpha=0.9)
+		ax.legend(fontsize=7)
+		ax.tick_params(axis='both', which='major', labelsize=8)
+		#ax.set_xlim(-50,50)
+		ax.minorticks_on()
+		if savedir is not None:
+			savename = os.path.join(savedir,os.path.basename(tar[i])+'.png')
+			fig.savefig(savename,dpi=300)
+			print('Saved to',savename)
+			
+			# Saving pickle files
+			savename_pkl = os.path.join(savedir,os.path.basename(tar[i])+'.pkl')
+			res = {}
+			res['vel'] = vel
+			res['bf'] = bf
+			res['bf_smooth'] = bf_smooth
+			res['fit_int'] = fit_int
+			res['f_trim'] = f_trim
+			res['gs_fit'] = gs_fit
+			pkl.dump(res,open(savename_pkl,'wb'))
+			print('Saved to',savename_pkl)
+
+
+def plot_bfs_sb1(tar,tar_spec,f_trim=20,title='',savedir=None):
+	"""
+	Plot the broadening function
+
+	INPUT:
+		tar:
+		tar_spec:
+		ax: axis to plot on
+
+	EXAMPLE:
+		plot_bf(tar,tar_spec)
+	"""
+	
+	#ax.plot(vel,bf,color='red')
+	for i in range(len(tar)):
+		#fig, ax = plt.subplots(dpi=200,figsize=(4,3))
+		fig, ax = plt.subplots(dpi=150)
+		bf = tar_spec[tar[i]]['bf']
+		vel = tar_spec[tar[i]]['vel']
+		bf_smooth = tar_spec[tar[i]]['bf_smooth']
+		bf_rv = tar_spec[tar[i]]['bf_rv']
+		gs_fit = tar_spec[tar[i]]['bf_fits']
+		# should check here which type of extraction was used 'r', 'g' or 'sb22'
+		#print(tar_spec[tar[i]].keys())
+		#print(bf_rv)
+		#print(gs_fit)
+		ax.axvline(bf_rv,color=CP[0],alpha=0.5,label='RVPri={:0.2f}km/s'.format(bf_rv))
+		ax.plot(vel,bf_smooth,color='grey')
+		ax.set_xlabel('RV [km/s]')
+		ax.set_ylabel('BF')
+		ax.set_title('Broadening Function\n{}'.format(os.path.basename(tar[i]))+'\n'+title)
+		#fit_int = np.array([gs_fit[0]*gs_fit[2]*np.sqrt(2*np.pi),gs_fit[3]*gs_fit[5]*np.sqrt(2*np.pi)])
+		fit_int = gs_fit[0] # the amplitude
+		print('gs_fit: Amp={:10.2f}, rv={:10.3f}, vsini={:10.3f}, offset={:10.1f}'.format(*gs_fit)) # the 
+		#print('fit_int',fit_int)
+
+		func = make_rot_pro_ip(R=55000,e=0.7)
+		x = vel[f_trim:-f_trim]
+		y = func(vel[f_trim:-f_trim],*gs_fit)
+		amp = gs_fit[0]
+		rv = gs_fit[1]
+		vsini = gs_fit[2]
+		ax.plot(x,y,label='A={:0.2f}, rv={:0.3f}km/, vsini={:0.2f}km/s'.format(amp,rv,vsini))
+
 		ax.legend(fontsize=7)
 		ax.tick_params(axis='both', which='major', labelsize=8)
 		#ax.set_xlim(-50,50)
@@ -3998,7 +4068,7 @@ def plot_target_template(tar,tar_spec,temp,savedir=None):
 			print('Saved to',savename)
 
 
-def plot_rvs(df,df_bin,ax=None,savename=None):
+def plot_rvs(df,df_bin,ax=None,savename=None,sb='sb22'):
     """
     Plot RVs from a dataframe
 
@@ -4008,49 +4078,73 @@ def plot_rvs(df,df_bin,ax=None,savename=None):
     """
     if ax is None:
         fig,ax = plt.subplots()
-    ax.plot(df.bjd,df.bf_rv1,label='RV1, unbin',marker='o',color=CP[0],alpha=0.2)
-    ax.plot(df.bjd,df.bf_rv2,label='RV2, unbin',marker='o',color='crimson',alpha=0.2)
-    ax.errorbar(df_bin.bjd,df_bin.rv1,yerr=df_bin.rv1_err,elinewidth=1,fmt='o',color='b',capsize=4,label='RV1-bin, MedErr={:0.3f}km/s'.format(df_bin.rv1_err.median()))
-    ax.errorbar(df_bin.bjd,df_bin.rv2,yerr=df_bin.rv2_err,elinewidth=1,fmt='o',color='r',capsize=4,label='RV2-bin, MedErr={:0.3f}km/s'.format(df_bin.rv2_err.median()))
+    if sb=='sb22':
+        ax.plot(df.bjd,df.bf_rv1,label='RV1, unbin',marker='o',color=CP[0],alpha=0.2)
+        ax.plot(df.bjd,df.bf_rv2,label='RV2, unbin',marker='o',color='crimson',alpha=0.2)
+        ax.errorbar(df_bin.bjd,df_bin.rv1,yerr=df_bin.rv1_err,elinewidth=1,fmt='o',color='b',capsize=4,label='RV1-bin, MedErr={:0.3f}km/s'.format(df_bin.rv1_err.median()))
+        ax.errorbar(df_bin.bjd,df_bin.rv2,yerr=df_bin.rv2_err,elinewidth=1,fmt='o',color='r',capsize=4,label='RV2-bin, MedErr={:0.3f}km/s'.format(df_bin.rv2_err.median()))
+    elif sb=='sb1':
+        ax.plot(df.bjd,df.rv,label='RV, unbin',marker='o',color=CP[0],alpha=0.2)
+        ax.errorbar(df_bin.bjd,df_bin.rv,yerr=df_bin.rv_err,elinewidth=1,fmt='o',color='b',capsize=4,label='RVbin, MedErr={:0.3f}km/s'.format(df_bin.rv_err.median()))
+    else:
+        print('sb not implemented')
+        sys.exit()
+
     ax.set_xlabel('BJD')
     ax.set_ylabel('RV (km/s)')
     ax.legend()
     if savename is not None:
-	    fig.savefig(savename)
-	    print('Saved to', savename)
+        fig.savefig(savename)
+        print('Saved to', savename)
 
 
-def df_from_tarspec(tar,tarspec,inst,targetname=''):
+def df_from_tarspec(tar,tarspec,inst,targetname='',sb='sb22'):
     """
     df_from_tarspec(tar,tar_spec)
     """
     df = pd.DataFrame()
-    for i in range(len(tar)):
-        df.loc[i,'name'] = tar[i]
-        df.loc[i,'bf_rv1'] = tarspec[tar[i]]['bf_rv'][0]
-        df.loc[i,'bf_rv2'] = tarspec[tar[i]]['bf_rv'][1]
+    if sb=='sb22':
 
-        gs_fit = np.array(tarspec[tar[i]]['bf_fits'])
-        fit_int = np.array([gs_fit[0]*gs_fit[2]*np.sqrt(2*np.pi),gs_fit[3]*gs_fit[5]*np.sqrt(2*np.pi)])
+        for i in range(len(tar)):
+            df.loc[i,'name'] = tar[i]
+            df.loc[i,'bf_rv1'] = tarspec[tar[i]]['bf_rv'][0]
+            df.loc[i,'bf_rv2'] = tarspec[tar[i]]['bf_rv'][1]
 
-        if fit_int[0] >= fit_int[1]:
-            print('Primary first')
-            df.loc[i,'amp1'] = gs_fit[0]
-            df.loc[i,'rv1'] = gs_fit[1]
-            df.loc[i,'sigma1'] = gs_fit[2] 
-            df.loc[i,'amp2'] = gs_fit[3]
-            df.loc[i,'rv2'] = gs_fit[4]
-            df.loc[i,'sigma2'] = gs_fit[5]
-            df.loc[i,'offset'] = gs_fit[6]
-        else:
-            print('Primary second')
-            df.loc[i,'amp1'] = gs_fit[3]
-            df.loc[i,'rv1'] = gs_fit[4]
-            df.loc[i,'sigma1'] = gs_fit[5] 
-            df.loc[i,'amp2'] = gs_fit[0]
-            df.loc[i,'rv2'] = gs_fit[1]
-            df.loc[i,'sigma2'] = gs_fit[2]
-            df.loc[i,'offset'] = gs_fit[6]
+            gs_fit = np.array(tarspec[tar[i]]['bf_fits'])
+            fit_int = np.array([gs_fit[0]*gs_fit[2]*np.sqrt(2*np.pi),gs_fit[3]*gs_fit[5]*np.sqrt(2*np.pi)])
+
+            if fit_int[0] >= fit_int[1]:
+                print('Primary first')
+                df.loc[i,'amp1'] = gs_fit[0]
+                df.loc[i,'rv1'] = gs_fit[1]
+                df.loc[i,'sigma1'] = gs_fit[2] 
+                df.loc[i,'amp2'] = gs_fit[3]
+                df.loc[i,'rv2'] = gs_fit[4]
+                df.loc[i,'sigma2'] = gs_fit[5]
+                df.loc[i,'offset'] = gs_fit[6]
+            else:
+                print('Primary second')
+                df.loc[i,'amp1'] = gs_fit[3]
+                df.loc[i,'rv1'] = gs_fit[4]
+                df.loc[i,'sigma1'] = gs_fit[5] 
+                df.loc[i,'amp2'] = gs_fit[0]
+                df.loc[i,'rv2'] = gs_fit[1]
+                df.loc[i,'sigma2'] = gs_fit[2]
+                df.loc[i,'offset'] = gs_fit[6]
+    elif sb=='sb1':
+        for i in range(len(tar)):
+            df.loc[i,'name'] = tar[i]
+            df.loc[i,'rv'] = tarspec[tar[i]]['bf_rv']
+            gs_fit = np.array(tarspec[tar[i]]['bf_fits'])
+            fit_int = gs_fit[0]
+            df.loc[i,'amp'] = gs_fit[0]
+            df.loc[i,'rv'] = gs_fit[1]
+            df.loc[i,'vsini'] = gs_fit[2]
+            df.loc[i,'offset'] = gs_fit[3]
+    else:
+        print('sb not implemented')
+        sys.exit()
+
 
     df['files'] = [i.split('[')[0] for i in df.name.values]
     df['order'] = [int(i.split('[')[1].replace(']','')) for i in df.name.values]
@@ -4068,10 +4162,20 @@ def df_from_tarspec(tar,tarspec,inst,targetname=''):
         d = df[df.files==f]
         df_bin.loc[i,'files'] = f
         df_bin.loc[i,'bjd'] = d.bjd.values[0]
-        df_bin.loc[i,'rv1'] = np.mean(d.bf_rv1.values)
-        df_bin.loc[i,'rv1_err'] = np.std(d.bf_rv1.values)
-        df_bin.loc[i,'rv2'] = np.mean(d.bf_rv2.values)
-        df_bin.loc[i,'rv2_err'] = np.std(d.bf_rv2.values)
+        if sb=='sb22':
+            df_bin.loc[i,'rv1'] = np.mean(d.bf_rv1.values)
+            df_bin.loc[i,'rv1_err'] = np.std(d.bf_rv1.values)
+            df_bin.loc[i,'rv2'] = np.mean(d.bf_rv2.values)
+            df_bin.loc[i,'rv2_err'] = np.std(d.bf_rv2.values)
+        elif sb=='sb1':
+            df_bin.loc[i,'rv'] = np.mean(d.rv.values)
+            df_bin.loc[i,'rv_err'] = np.std(d.rv.values)
+            df_bin.loc[i,'vsini'] = np.mean(d.vsini.values)
+            df_bin.loc[i,'vsini_err'] = np.std(d.vsini.values)
+        else:
+            print('sb not implemented')
+            sys.exit()
+
 
     return df, df_bin
 
