@@ -1,0 +1,2 @@
+
+python ../run_saphires.py --orders 5 6 16 17 --savefolder results_hpf_561617_R55000_test --inputfolder ../data/example/hpf/gj3861/ --templatefile ../data/templates/hpf/GJ_436/Slope-20190420T072831_R01.optimal.fits --sb 'sb22' --guessvel False --R 55000 --velwidth 300 --fit_trim 30 --inst 'HPF' --overwrite GJ_3861

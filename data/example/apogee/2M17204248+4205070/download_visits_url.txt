@@ -1,0 +1,16 @@
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/INTCL_N6341_MGA/12767/59085/apVisit-dr17-12767-59085-100.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5670/55992/apVisit-dr17-5670-55992-130.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5670/55999/apVisit-dr17-5670-55999-076.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5670/56019/apVisit-dr17-5670-56019-076.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5670/56022/apVisit-dr17-5670-56022-075.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5670/56023/apVisit-dr17-5670-56023-075.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5671/55998/apVisit-dr17-5671-55998-129.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5671/56025/apVisit-dr17-5671-56025-135.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5671/56048/apVisit-dr17-5671-56048-129.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5671/56049/apVisit-dr17-5671-56049-129.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5837/56027/apVisit-dr17-5837-56027-076.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5837/56052/apVisit-dr17-5837-56052-129.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5837/56351/apVisit-dr17-5837-56351-076.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5838/56054/apVisit-dr17-5838-56054-130.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5838/56084/apVisit-dr17-5838-56084-088.fits
+https://data.sdss.org/sas/dr17/apogee/spectro/redux/dr17/visit/apo25m/M92/5838/56362/apVisit-dr17-5838-56362-130.fits
